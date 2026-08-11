@@ -1,0 +1,811 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        font-size: 10pt;
+        color: #1f2937;
+        line-height: 1.5;
+        background-color: #ffffff;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Cover Page Styling */
+    .cover-page {
+        text-align: center;
+        padding-top: 50px;
+        padding-bottom: 50px;
+        page-break-after: always;
+    }
+    
+    .cover-page h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 32pt;
+        color: #0f2e4a;
+        border: none;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+    
+    .cover-page h2 {
+        font-family: 'Inter', sans-serif;
+        font-size: 16pt;
+        color: #4b5563;
+        font-weight: 300;
+        border: none;
+        margin-top: 0;
+        letter-spacing: 1px;
+        page-break-before: auto;
+    }
+
+    /* Executive Typography */
+    h1:not(.cover-page h1) {
+        font-family: 'Playfair Display', serif;
+        font-size: 22pt;
+        color: #0f2e4a;
+        border-bottom: 3px solid #0f2e4a;
+        padding-bottom: 10px;
+        margin-top: 50px;
+        margin-bottom: 25px;
+        page-break-before: always;
+    }
+
+    h2:not(.cover-page h2) {
+        font-family: 'Inter', sans-serif;
+        font-size: 14pt;
+        color: #1e3a8a;
+        font-weight: 600;
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 8px;
+        margin-top: 35px;
+        margin-bottom: 15px;
+        page-break-after: avoid;
+    }
+    
+    /* Auto page break for sections */
+    h2:not(.cover-page h2) { page-break-before: always; }
+    h1 + h2 { page-break-before: auto !important; }
+
+    h3 {
+        font-family: 'Inter', sans-serif;
+        font-size: 12pt;
+        color: #374151;
+        font-weight: 600;
+        margin-top: 25px;
+        margin-bottom: 12px;
+        page-break-after: avoid;
+    }
+
+    p { margin-bottom: 15px; text-align: justify; }
+
+    /* Tables */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        margin-bottom: 30px;
+        font-size: 9pt;
+        page-break-inside: avoid;
+        border: 1.5px solid #0f2e4a; /* Strong outer border */
+    }
+    tr {
+        page-break-inside: avoid;
+    }
+    th, td {
+        padding: 10px 12px;
+        border: 1px solid #9ca3af; /* Borders on ALL sides */
+        text-align: left;
+        vertical-align: top;
+    }
+    th {
+        background-color: #0f2e4a;
+        color: #ffffff;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border: 1px solid #0f2e4a;
+        -webkit-print-color-adjust: exact !important; /* Force background color in print */
+        print-color-adjust: exact !important;
+    }
+    tr:nth-child(even) { 
+        background-color: #f9fafb; 
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    /* Lists - Cleaned up */
+    ul, ol {
+        margin-top: 10px;
+        margin-bottom: 20px;
+        padding-left: 30px;
+    }
+    li {
+        margin-bottom: 8px;
+        padding-left: 5px;
+    }
+    /* Hide stray asterisks if they bleed through */
+    li > p { margin: 0; }
+
+    /* Code Blocks */
+    pre {
+        background-color: #f3f4f6;
+        border-left: 4px solid #0f2e4a;
+        padding: 15px;
+        font-family: Consolas, monospace;
+        font-size: 9pt;
+        white-space: pre-wrap;
+        page-break-inside: avoid;
+    }
+    code {
+        font-family: Consolas, monospace;
+        background-color: #f3f4f6;
+        padding: 2px 4px;
+        border-radius: 3px;
+        font-size: 9pt;
+        color: #991b1b;
+    }
+
+    /* Print Settings */
+    @media print {
+        body { padding: 0; max-width: 100%; }
+        a { text-decoration: none; color: inherit; }
+    }
+</style>
+</head>
+<body>
+<div class="cover-page"><h1>CONSTRUCTION BUSINESS MANAGEMENT &amp; ERP PLATFORM</h1>
+<h2>MASTER BUSINESS REQUIREMENTS SPECIFICATION</h2></div>
+<h3>Executive Business Requirements Document</h3>
+<ul>
+<li><strong>Domain:</strong> Construction Enterprise Resource Planning, Project Controls &amp; Business Management</li>
+<li><strong>Primary Market:</strong> Kenya</li>
+<li><strong>Regional Expansion:</strong> East Africa / EAC</li>
+<li><strong>Document Level:</strong> Executive / Business Requirements</li>
+<li><strong>Document Purpose:</strong> Foundation for Functional Requirements, Solution Architecture, Product Design and Implementation</li>
+<li><strong>Status:</strong> Master Executive Baseline</li>
+<li><strong>Source Basis:</strong> Consolidated Construction BRS Parts B &amp; C and associated construction-business requirements material</li>
+</ul>
+<h2>DOCUMENT CONTROL</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Document</strong></td>
+<td style="text-align: left;">Construction Business Management &amp; ERP Platform — Master BRS</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Level</strong></td>
+<td style="text-align: left;">Executive Business Requirements</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Primary Geography</strong></td>
+<td style="text-align: left;">Kenya</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Expansion Geography</strong></td>
+<td style="text-align: left;">East African Community</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Industry</strong></td>
+<td style="text-align: left;">Construction</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Primary Operating Model</strong></td>
+<td style="text-align: left;">Contractor / Construction Enterprise</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Supported Models</strong></td>
+<td style="text-align: left;">General Building, Civil Engineering, Specialist/MEP, Design-and-Build, Developer/Contractor</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Primary Business Dimension</strong></td>
+<td style="text-align: left;">Project</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Primary Financial Dimension</strong></td>
+<td style="text-align: left;">Project + Cost Code/WBS</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Core Control Objective</strong></td>
+<td style="text-align: left;">Real-Time Project Financial Control</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Core Accounting Principle</strong></td>
+<td style="text-align: left;">Operational transactions automatically flow into financial and project ledgers</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Compliance Orientation</strong></td>
+<td style="text-align: left;">Kenya-first, configurable for regional expansion</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Source Documents</strong></td>
+<td style="text-align: left;">MASTER_BRS_PART_B, MASTER_BRS_PART_C and accompanying construction BRS material</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. EXECUTIVE SUMMARY &amp; BUSINESS CONTEXT</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Business Context &amp; Vision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>EXC-001</strong></td>
+<td style="text-align: left;"><strong>Construction is not trading:</strong> A construction company does not simply purchase goods, sell goods and recognize profit. It operates long-duration projects where commercial value, progress, rights, costs, and cash occur at different points.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EXC-002</strong></td>
+<td style="text-align: left;"><strong>Project Complexities:</strong> Projects may have work physically completed but not certified; certified but not invoiced; invoiced but not collected; materials ordered but not delivered; retention trapped until DLP; or apparent accounting profit while facing severe cash pressure.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EXC-003</strong></td>
+<td style="text-align: left;"><strong>Core Business Problem:</strong> Management must know exactly what the business has committed, spent, earned, billed, collected, owes, remains to spend, remains to collect, and whether each project is still profitable at any point in time.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EXC-004</strong></td>
+<td style="text-align: left;"><strong>Platform Definition:</strong> The proposed platform is not simply an accounting system. It is a <strong>project-centric construction business operating and financial control platform.</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EXC-005</strong></td>
+<td style="text-align: left;"><strong>Real-Time Control:</strong> The system must eliminate data silos and provide immediate financial health at both project and portfolio level.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. STRATEGIC BUSINESS OBJECTIVES</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Strategic Objective</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>OBJ-001</strong></td>
+<td style="text-align: left;"><strong>Protect Project Profitability</strong></td>
+<td style="text-align: left;">Continuously compare Budget → Actual → Committed → Accrued → Forecast → Final Cost against Contract Value → Approved Variations → Earned → Certified → Billed → Collected.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OBJ-002</strong></td>
+<td style="text-align: left;"><strong>Control Construction Costs</strong></td>
+<td style="text-align: left;">Every cost must be attributable to: project, cost code, WBS, cost type, activity, supplier/subcontractor, and source transaction.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OBJ-003</strong></td>
+<td style="text-align: left;"><strong>Control Commitments</strong></td>
+<td style="text-align: left;">POs and subcontract awards must be recognized as project commitments immediately before cash is spent, affecting budget visibility instantly.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OBJ-004</strong></td>
+<td style="text-align: left;"><strong>Control Cash Flow</strong></td>
+<td style="text-align: left;">Distinguish accounting profit, project profitability, cash position, receivables, retention, payables, committed payments, and future expenditure.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OBJ-005</strong></td>
+<td style="text-align: left;"><strong>Improve Commercial Control</strong></td>
+<td style="text-align: left;">Control BOQ quantities, valuations, variations, claims, EOTs, retention, advances, deductions, subcontractor certificates, and final accounts.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OBJ-006</strong></td>
+<td style="text-align: left;"><strong>Operational Visibility</strong></td>
+<td style="text-align: left;">Management must know what is happening on each site without relying on manual calls, spreadsheets or WhatsApp.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OBJ-007</strong></td>
+<td style="text-align: left;"><strong>Fraud Prevention</strong></td>
+<td style="text-align: left;">Prevent/expose phantom deliveries, duplicate invoices, ghost workers, price inflation, inventory shrinkage, split purchasing, and uncontrolled variations.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OBJ-008</strong></td>
+<td style="text-align: left;"><strong>Regulatory Compliance</strong></td>
+<td style="text-align: left;">Support configurable compliance with Kenyan requirements (NCA, KRA, NEMA, DOSHS, PPRA) allowing future changes without redesign.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. FUNDAMENTAL BUSINESS DESIGN PRINCIPLES</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Principle</th>
+<th style="text-align: left;">Application in System</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>DP-001</strong></td>
+<td style="text-align: left;"><strong>Project-Centric Model</strong></td>
+<td style="text-align: left;">The project is the primary operational and financial dimension. Every material transaction traces to a project/cost code.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DP-002</strong></td>
+<td style="text-align: left;"><strong>Single Point of Entry</strong></td>
+<td style="text-align: left;">Information is entered where the operational event occurs (e.g., storekeeper receives cement). The system propagates it automatically. No manual re-entry by Finance.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DP-003</strong></td>
+<td style="text-align: left;"><strong>Real-Time Commitment</strong></td>
+<td style="text-align: left;">Approved POs and Subcontracts immediately create project commitments.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DP-004</strong></td>
+<td style="text-align: left;"><strong>Revenue Lifecycle</strong></td>
+<td style="text-align: left;">Distinguish: Work Done → Earned → Certified → Billed → Collected. These are not interchangeable states.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DP-005</strong></td>
+<td style="text-align: left;"><strong>Full Cost Lifecycle</strong></td>
+<td style="text-align: left;">Distinguish: Actual Cost, Accrued Cost, Committed Cost, Forecast Remaining Cost = Forecast Final Cost.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DP-006</strong></td>
+<td style="text-align: left;"><strong>Configurable Compliance</strong></td>
+<td style="text-align: left;">Tax rates, statutory bands, and compliance rules must be configurable, never hard-coded.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DP-007</strong></td>
+<td style="text-align: left;"><strong>Three-Ledger Model</strong></td>
+<td style="text-align: left;">Synchronized views of: 1. Operational Cost Ledger 2. Commitment Ledger 3. Financial General Ledger.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DP-008</strong></td>
+<td style="text-align: left;"><strong>Immutable Auditability</strong></td>
+<td style="text-align: left;">Posted records are not deleted; they are reversed. Audit retains user, timestamp, action, old state, new state.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DP-009</strong></td>
+<td style="text-align: left;"><strong>Digital Twin Concept</strong></td>
+<td style="text-align: left;">Physical events (Material Delivery) trigger Digital consequences (PO→GRN→Inventory→Commitment Reduction→Accrued Cost→AP Liability).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. EXECUTIVE BUSINESS REQUIREMENTS BY MODULE</h2>
+<h3>4.1 Tender &amp; Business Development</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>TND-001</strong></td>
+<td style="text-align: left;"><strong>CRM &amp; Opportunity Lifecycle</strong></td>
+<td style="text-align: left;">Capture opportunity, client, project type, estimated value, tender date, probability. Lifecycle: Identified → Evaluating → Tendering → Submitted → Awarded/Lost.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TND-002</strong></td>
+<td style="text-align: left;"><strong>Tender Management</strong></td>
+<td style="text-align: left;">Manage ITT, drawings, BOQ, addenda, site visits, RFQs, estimation, and bid bonds.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TND-003</strong></td>
+<td style="text-align: left;"><strong>Executive Go/No-Go</strong></td>
+<td style="text-align: left;">Management must know expected value, estimated cost, expected margin, cash-flow profile, risks, and compliance requirements before submission.</td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 Estimation &amp; BOQ Management</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>EST-001</strong></td>
+<td style="text-align: left;"><strong>First-Principles Build-up</strong></td>
+<td style="text-align: left;">Support rate build-up: Labour + Materials + Plant + Subcontract + Overheads &amp; Profit.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EST-002</strong></td>
+<td style="text-align: left;"><strong>Standard Methods</strong></td>
+<td style="text-align: left;">BOQs must follow the Standard Method of Measurement of Building Works for East Africa (preliminaries, concrete, masonry, etc.).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EST-003</strong></td>
+<td style="text-align: left;"><strong>Resource Library</strong></td>
+<td style="text-align: left;">Maintain current labour rates, material supplier prices, plant rates, and escalation factors.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EST-004</strong></td>
+<td style="text-align: left;"><strong>Estimate Comparison</strong></td>
+<td style="text-align: left;">Allow comparison of Tender Estimate vs Awarded Contract, and Original Budget vs Actual Performance.</td>
+</tr>
+</tbody>
+</table>
+<h3>4.3 Contract &amp; Project Management</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>CTR-001</strong></td>
+<td style="text-align: left;"><strong>Contract Lifecycle</strong></td>
+<td style="text-align: left;">Distinguish: Original Contract Value → Approved Variations → Current Contract Value → Pending Variations → Forecast Final Contract Value.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CTR-002</strong></td>
+<td style="text-align: left;"><strong>Contract Attributes</strong></td>
+<td style="text-align: left;">Track retention, advance, performance bond, insurance, Liquidated Damages (LAD), and Defects Liability Period (DLP).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PRJ-001</strong></td>
+<td style="text-align: left;"><strong>Project Workspace</strong></td>
+<td style="text-align: left;">Each contract becomes a workspace containing WBS, budgets, schedules, procurement, labour, equipment, and progress.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PRJ-002</strong></td>
+<td style="text-align: left;"><strong>Cost-Code Budgets</strong></td>
+<td style="text-align: left;">Every cost code exposes: Budget, Actual, Committed, Accrued, Forecast. Answering: <em>Where is the project budget going?</em></td>
+</tr>
+</tbody>
+</table>
+<h3>4.4 Procurement &amp; Inventory</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>PRC-001</strong></td>
+<td style="text-align: left;"><strong>Controlled Lifecycle</strong></td>
+<td style="text-align: left;">PR → Budget Check → RFQ → Quote Comparison → Approval → PO → Commitment → GRN → Invoice → Payment.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PRC-002</strong></td>
+<td style="text-align: left;"><strong>Budget Blocks</strong></td>
+<td style="text-align: left;">Purchase Requisitions (PRs) must be checked against available project budgets before approval.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PRC-003</strong></td>
+<td style="text-align: left;"><strong>Three-Way Matching</strong></td>
+<td style="text-align: left;">Strict matching of PO = GRN = Invoice before AP payment approval.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>INV-001</strong></td>
+<td style="text-align: left;"><strong>Material Accounting</strong></td>
+<td style="text-align: left;">Material issued to a project automatically creates: Dr Project WIP/Cost and Cr Inventory.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>INV-002</strong></td>
+<td style="text-align: left;"><strong>Executive Inventory View</strong></td>
+<td style="text-align: left;">Identify what was purchased, received, remaining, issued, theoretically required, actually consumed, and wasted.</td>
+</tr>
+</tbody>
+</table>
+<h3>4.5 Workforce, Labour &amp; Payroll</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>PAY-001</strong></td>
+<td style="text-align: left;"><strong>Labour Allocation</strong></td>
+<td style="text-align: left;">System must allocate labour costs directly to the project and cost code based on site timesheets/attendance.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PAY-002</strong></td>
+<td style="text-align: left;"><strong>Gross Cost Posting</strong></td>
+<td style="text-align: left;">Gross labour cost, including employer statutory contributions, must flow automatically into project cost.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PAY-003</strong></td>
+<td style="text-align: left;"><strong>Statutory Payroll</strong></td>
+<td style="text-align: left;">Accommodate PAYE, NSSF, SHIF, AHL, overtime, casual labour, and off-cycle payrolls with configurable effective dates.</td>
+</tr>
+</tbody>
+</table>
+<h3>4.6 Plant &amp; Equipment</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>EQP-001</strong></td>
+<td style="text-align: left;"><strong>Equipment Costing</strong></td>
+<td style="text-align: left;">Equipment Hours Worked × Internal Charge Rate = Project Plant Cost.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EQP-002</strong></td>
+<td style="text-align: left;"><strong>Utilization Metrics</strong></td>
+<td style="text-align: left;">Calculate Utilization % = Working Hours / Available Hours. Track idle time and breakdown time.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EQP-003</strong></td>
+<td style="text-align: left;"><strong>Fuel Monitoring</strong></td>
+<td style="text-align: left;">Track fuel consumption against specific machinery and flag abnormal fuel variance (theft).</td>
+</tr>
+</tbody>
+</table>
+<h3>4.7 Subcontractor Management</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>SUB-001</strong></td>
+<td style="text-align: left;"><strong>Prequalification</strong></td>
+<td style="text-align: left;">Enforce NCA category, TCC, insurance, and compliance before award.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SUB-002</strong></td>
+<td style="text-align: left;"><strong>Subcontract Commitments</strong></td>
+<td style="text-align: left;">Subcontractor commitments must be recorded immediately upon award against the project budget.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SUB-003</strong></td>
+<td style="text-align: left;"><strong>Subcontractor Payments</strong></td>
+<td style="text-align: left;">Automatically calculate: gross work - retention - advance recovery - contra charges - WHT = net payable.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SUB-004</strong></td>
+<td style="text-align: left;"><strong>Subcontract Retention</strong></td>
+<td style="text-align: left;">Separately track subcontractor retention as a liability, distinct from client retention receivable.</td>
+</tr>
+</tbody>
+</table>
+<h3>4.8 Field Operations, Quality &amp; HSE</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FLD-001</strong></td>
+<td style="text-align: left;"><strong>Daily Site Reports (DSR)</strong></td>
+<td style="text-align: left;">Capture weather, labour, equipment, progress, delays, instructions, and photos. Crucial evidence for EOTs and variations.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FLD-002</strong></td>
+<td style="text-align: left;"><strong>Offline Mobile Capability</strong></td>
+<td style="text-align: left;">Field app requires offline capture, local queueing, and background sync due to poor site connectivity.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>QUA-001</strong></td>
+<td style="text-align: left;"><strong>Quality Control (NCR)</strong></td>
+<td style="text-align: left;">Track Inspections, Test Plans, concrete cube tests, and Non-Conformance Reports (NCR) through root-cause/CAPA closure.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>HSE-001</strong></td>
+<td style="text-align: left;"><strong>Safety &amp; Environment</strong></td>
+<td style="text-align: left;">Manage PPE, toolbox talks, permits-to-work, LTIFR, DOSHS incident reporting, and NEMA environmental audits.</td>
+</tr>
+</tbody>
+</table>
+<h3>4.9 Commercial Measurement &amp; Billing</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>VAR-001</strong></td>
+<td style="text-align: left;"><strong>Variation Lifecycle</strong></td>
+<td style="text-align: left;">Potential → Pending Submission → Submitted → Under Review → Approved → Executed. Only Approved variations change contract value.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CLM-001</strong></td>
+<td style="text-align: left;"><strong>Claims Management</strong></td>
+<td style="text-align: left;">EOT, disruption, prolongation, acceleration. Claims must be linked to digital evidence (DSRs, photos, RFIs).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>QS-001</strong></td>
+<td style="text-align: left;"><strong>Progress Measurement</strong></td>
+<td style="text-align: left;">QS must measure actual physical work. Valuation = Work Executed + Materials on Site + Approved Executed Variations.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>IPC-001</strong></td>
+<td style="text-align: left;"><strong>Payment Certificates</strong></td>
+<td style="text-align: left;">Calculate: Gross Valuation - Retention - Advance Recovery - Previous Certified = Current Net. Plus VAT - WHT = Net Payable.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>BIL-001</strong></td>
+<td style="text-align: left;"><strong>AR Distinct States</strong></td>
+<td style="text-align: left;">AR must distinguish: Billed, Certified but not billed, Uncertified/WIP, Retention, and Disputed.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RET-001</strong></td>
+<td style="text-align: left;"><strong>Retention Lifecycle</strong></td>
+<td style="text-align: left;">Track Retention Created → Held → Practical Completion → First Release → DLP → Final Release.</td>
+</tr>
+</tbody>
+</table>
+<h3>4.10 Financial Accounting &amp; Treasury</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FIN-001</strong></td>
+<td style="text-align: left;"><strong>Automatic Double-Entry</strong></td>
+<td style="text-align: left;">Operational transactions must automatically generate double-entry GL postings. No manual finance re-entry.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FIN-002</strong></td>
+<td style="text-align: left;"><strong>WIP &amp; Revenue Recognition</strong></td>
+<td style="text-align: left;">Distinguish Work Earned vs Work Billed. Use Percentage of Completion: % Complete = Actual Cost / Estimated Total Cost.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FIN-003</strong></td>
+<td style="text-align: left;"><strong>Over/Under Billing</strong></td>
+<td style="text-align: left;">If Billed &gt; Earned = Over-billing liability. If Earned &gt; Billed = Unbilled revenue (WIP asset).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>AP-001</strong></td>
+<td style="text-align: left;"><strong>Accounts Payable Control</strong></td>
+<td style="text-align: left;">Invoice capture, eTIMS validation, 3-way matching, WHT, and payment scheduling. Invoice existence does not equal payment-ready.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TRZ-001</strong></td>
+<td style="text-align: left;"><strong>Cash Forecasting</strong></td>
+<td style="text-align: left;">12-week rolling cash flow: Opening Cash + Forecast Inflows (AR) - Forecast Outflows (AP/Payroll) = Forecast Closing Cash.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. CORE MANAGEMENT INFORMATION MODELS</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Model ID</th>
+<th style="text-align: left;">Executive View / Logic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>MOD-001</strong></td>
+<td style="text-align: left;"><strong>Project Profitability Engine:</strong> Current Cost Exposure = (Actual + Committed + Accrued). Forecast Final Cost = (Cost Exposure + ETC). Forecast Profit = (Current Contract Value - Forecast Final Cost).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MOD-002</strong></td>
+<td style="text-align: left;"><strong>Cost-to-Complete Warnings:</strong> Management must be instantly alerted if Forecast Final Cost &gt; Contract Value (forecasting a loss).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MOD-003</strong></td>
+<td style="text-align: left;"><strong>Project Health Score (100pt):</strong> Cost (25%), Schedule (25%), Cash (20%), Quality (10%), Safety (10%), Commercial Exposure (10%). Green: 85-100, Amber: 70-84, Red: &lt;70.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MOD-004</strong></td>
+<td style="text-align: left;"><strong>Project Single Source of Truth:</strong> One snapshot showing Contract Value, Physical Progress, Budget vs Actuals vs Forecast Cost, Earned vs Billed Revenue, Cash Exposure, and Risk metrics.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. EXECUTIVE DASHBOARD &amp; OVERSIGHT</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Executive Area</th>
+<th style="text-align: left;">Key Questions the System Must Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Portfolio</strong></td>
+<td style="text-align: left;">How much work are we executing? How profitable is the portfolio? Which projects are RED? Where is margin deteriorating?</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cash</strong></td>
+<td style="text-align: left;">How much cash do we have? What is expected in? What must go out? What is trapped in retention? Which clients are overdue?</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Projects</strong></td>
+<td style="text-align: left;">Which project is overspending? Which is behind schedule? Which is forecast to lose money? What are our largest commitments?</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Commercial</strong></td>
+<td style="text-align: left;">What variations are pending? How much is at risk? Which claims are unresolved? How much retention is trapped?</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Procurement</strong></td>
+<td style="text-align: left;">What has been ordered? What has arrived? What has been invoiced? Which supplier prices are abnormally high?</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Operations</strong></td>
+<td style="text-align: left;">What work was completed? How productive are workers? How efficiently are machines operating? Where is material wastage occurring?</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. CRITICAL BUSINESS SUCCESS CRITERIA</h2>
+<p>The platform is <strong>successful</strong> when the company can demonstrate that:</p>
+<ol>
+<li>A project manager can see project budget, actual, committed, accrued and forecast costs without requesting a spreadsheet from Finance.</li>
+<li>Finance can trace a project cost from GL back to its originating operational transaction.</li>
+<li>Management can see project profitability before project completion.</li>
+<li>Procurement cannot create uncontrolled commitments.</li>
+<li>Storekeepers cannot create financial obligations without appropriate procurement records.</li>
+<li>QS can generate valuations from measurable project progress.</li>
+<li>Approved IPCs automatically flow into billing and receivables.</li>
+<li>Billing automatically flows into tax processing (eTIMS).</li>
+<li>Payments automatically flow into bank reconciliation.</li>
+<li>Variations only flow into contract value and budget after appropriate approval.</li>
+<li>Executives can identify deteriorating projects without manually consolidating spreadsheets.</li>
+</ol>
+<hr />
+<h2>8. FINAL EXECUTIVE POSITION</h2>
+<p>This platform should not be positioned internally merely as <em>"An ERP for construction."</em> </p>
+<p>The fundamental business requirement is for:</p>
+<blockquote>
+<p><strong>An integrated construction enterprise operating system that creates a digital twin of every project and connects physical execution, commercial control, procurement, resources, compliance, accounting, cash and profitability into one real-time management system.</strong></p>
+</blockquote>
+<p>Its purpose is to allow management to understand:</p>
+<ul>
+<li>what is happening,</li>
+<li>why it is happening,</li>
+<li>what it is costing,</li>
+<li>what has been committed, earned, certified, billed, and collected,</li>
+<li>what remains to be spent and collected,</li>
+<li>and ultimately: <strong>whether the business is actually going to make money on the project.</strong></li>
+</ul>
+<p><strong>The ultimate design truth:</strong> Capture the business event once, at its source, and propagate its operational, commercial, financial, tax, compliance and management consequences automatically and traceably across the enterprise.</p>
+</body>
+</html>

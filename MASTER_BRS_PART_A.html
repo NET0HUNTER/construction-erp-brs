@@ -1,0 +1,1669 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        font-size: 10pt;
+        color: #1f2937;
+        line-height: 1.5;
+        background-color: #ffffff;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Cover Page Styling */
+    .cover-page {
+        text-align: center;
+        padding-top: 50px;
+        padding-bottom: 50px;
+        page-break-after: always;
+    }
+    
+    .cover-page h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 32pt;
+        color: #0f2e4a;
+        border: none;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+    
+    .cover-page h2 {
+        font-family: 'Inter', sans-serif;
+        font-size: 16pt;
+        color: #4b5563;
+        font-weight: 300;
+        border: none;
+        margin-top: 0;
+        letter-spacing: 1px;
+        page-break-before: auto;
+    }
+
+    /* Executive Typography */
+    h1:not(.cover-page h1) {
+        font-family: 'Playfair Display', serif;
+        font-size: 22pt;
+        color: #0f2e4a;
+        border-bottom: 3px solid #0f2e4a;
+        padding-bottom: 10px;
+        margin-top: 50px;
+        margin-bottom: 25px;
+        page-break-before: always;
+    }
+
+    h2:not(.cover-page h2) {
+        font-family: 'Inter', sans-serif;
+        font-size: 14pt;
+        color: #1e3a8a;
+        font-weight: 600;
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 8px;
+        margin-top: 35px;
+        margin-bottom: 15px;
+        page-break-after: avoid;
+    }
+    
+    /* Auto page break for sections */
+    h2:not(.cover-page h2) { page-break-before: always; }
+    h1 + h2 { page-break-before: auto !important; }
+
+    h3 {
+        font-family: 'Inter', sans-serif;
+        font-size: 12pt;
+        color: #374151;
+        font-weight: 600;
+        margin-top: 25px;
+        margin-bottom: 12px;
+        page-break-after: avoid;
+    }
+
+    p { margin-bottom: 15px; text-align: justify; }
+
+    /* Tables */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        margin-bottom: 30px;
+        font-size: 9pt;
+        page-break-inside: avoid;
+        border: 1.5px solid #0f2e4a; /* Strong outer border */
+    }
+    tr {
+        page-break-inside: avoid;
+    }
+    th, td {
+        padding: 10px 12px;
+        border: 1px solid #9ca3af; /* Borders on ALL sides */
+        text-align: left;
+        vertical-align: top;
+    }
+    th {
+        background-color: #0f2e4a;
+        color: #ffffff;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border: 1px solid #0f2e4a;
+        -webkit-print-color-adjust: exact !important; /* Force background color in print */
+        print-color-adjust: exact !important;
+    }
+    tr:nth-child(even) { 
+        background-color: #f9fafb; 
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    /* Lists - Cleaned up */
+    ul, ol {
+        margin-top: 10px;
+        margin-bottom: 20px;
+        padding-left: 30px;
+    }
+    li {
+        margin-bottom: 8px;
+        padding-left: 5px;
+    }
+    /* Hide stray asterisks if they bleed through */
+    li > p { margin: 0; }
+
+    /* Code Blocks */
+    pre {
+        background-color: #f3f4f6;
+        border-left: 4px solid #0f2e4a;
+        padding: 15px;
+        font-family: Consolas, monospace;
+        font-size: 9pt;
+        white-space: pre-wrap;
+        page-break-inside: avoid;
+    }
+    code {
+        font-family: Consolas, monospace;
+        background-color: #f3f4f6;
+        padding: 2px 4px;
+        border-radius: 3px;
+        font-size: 9pt;
+        color: #991b1b;
+    }
+
+    /* Print Settings */
+    @media print {
+        body { padding: 0; max-width: 100%; }
+        a { text-decoration: none; color: inherit; }
+    }
+</style>
+</head>
+<body>
+<hr />
+<div class="cover-page"><h1>CONSTRUCTION BUSINESS MANAGEMENT &amp; ERP SYSTEM</h1>
+<h1>BUSINESS REQUIREMENTS SPECIFICATION (BRS)</h1>
+<h1>VERSION 2.0 — EXHAUSTIVE EDITION</h1>
+<h2>DOCUMENT CONTROL</h2></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Attribute</th>
+<th style="text-align: left;">Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Title</strong></td>
+<td style="text-align: left;">Construction Business Management &amp; ERP System - Business Requirements Specification (BRS) Part A</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Version</strong></td>
+<td style="text-align: left;">2.0 - Exhaustive Edition</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Date</strong></td>
+<td style="text-align: left;">August 10, 2026</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Status</strong></td>
+<td style="text-align: left;">Draft for Executive Review</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Industry</strong></td>
+<td style="text-align: left;">Construction &amp; Engineering</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Primary Context</strong></td>
+<td style="text-align: left;">Kenya &amp; East Africa</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Authors</strong></td>
+<td style="text-align: left;">ERP System Architecture Team</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Reviewers</strong></td>
+<td style="text-align: left;">Lead Business Analyst, Financial Controller, Construction Director, Compliance Officer</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Approvers</strong></td>
+<td style="text-align: left;">Project Sponsor, Managing Director</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Document Purpose</strong></td>
+<td style="text-align: left;">To exhaustively define the business, operational, and regulatory requirements for a specialized Construction ERP tailored for the East African market.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Intended Use</strong></td>
+<td style="text-align: left;">BRS → Process Models → Functional Requirements Specification (FRS) → Technical Architecture Document (TAD) → Implementation</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>SECTION 1: EXECUTIVE VISION &amp; BUSINESS CONTEXT</h2>
+<h3>1.1 The Construction Business Problem (Very Detailed)</h3>
+<p>The construction industry operates on fundamentally different principles compared to standard retail, manufacturing, or trading businesses. While traditional businesses deal with standard products, predictable inventory cycles, and immediate point-of-sale transactions, a construction company builds highly customized, immovable assets over extended periods, often spanning multiple financial years.</p>
+<p>The complexity of construction involves a multifaceted lifecycle:</p>
+<ol>
+<li><strong>Identifying Opportunities:</strong> Sourcing potential projects, assessing feasibility, and deciding to bid.</li>
+<li><strong>Preparing Tenders &amp; Estimation:</strong> Breaking down complex designs into granular tasks, quantifying materials, labor, and equipment (Bill of Quantities - BOQ), and estimating costs under uncertainty.</li>
+<li><strong>Bidding &amp; Negotiating:</strong> Submitting competitive yet profitable bids and negotiating contract terms, including retentions, advances, and performance bonds.</li>
+<li><strong>Mobilizing:</strong> Establishing site infrastructure, procuring initial materials, and deploying key personnel.</li>
+<li><strong>Purchasing &amp; Procurement:</strong> Managing complex supply chains, handling fluctuating material prices, and ensuring just-in-time delivery to constrained sites.</li>
+<li><strong>Engaging Subcontractors:</strong> Outsourcing specialized trades, managing back-to-back contracts, assessing progress, and handling subcontractor applications and payments.</li>
+<li><strong>Deploying Labor &amp; Equipment:</strong> Managing transient, casual, and skilled workforces, tracking daily attendance, allocating costs to specific project tasks, and maximizing plant utilization.</li>
+<li><strong>Executing Works:</strong> Managing the physical construction against schedule, quality, and safety constraints.</li>
+<li><strong>Measuring &amp; Certifying:</strong> Periodically valuing work completed (Work in Progress), applying complex contractual rules for retention and advance recovery, and obtaining Consultant certification.</li>
+<li><strong>Billing &amp; Collecting:</strong> Issuing tax-compliant invoices (eTIMS) based on certificates, tracking aged receivables against distinct payment terms, and pursuing collections.</li>
+<li><strong>Managing Retention &amp; Variations:</strong> Tracking withheld funds over Defect Liability Periods (DLP), documenting site instructions, pricing variations, and integrating them into the master contract value.</li>
+<li><strong>Closing Projects:</strong> Final accounting, releasing final retentions, handing over the asset, and analyzing post-project profitability.</li>
+</ol>
+<p>Standard accounting software fails because it relies on the simple equation of <em>Invoice = Revenue</em> and <em>Purchase = Cost</em>. In construction, this is fundamentally untrue. A supplier purchase order represents a <em>committed cost</em> long before the invoice arrives. An application for payment does not equal revenue until <em>certified</em>, and certification does not equal cash until <em>collected</em>, minus <em>retention</em>. </p>
+<p><strong>The Core Management Question:</strong><br />
+"How can management know, at any point in time, exactly what has been committed, spent, earned, remains to be spent, remains to be collected, and whether each project is still profitable?"</p>
+<p><strong>The System's Central Objective:</strong><br />
+REAL-TIME PROJECT FINANCIAL CONTROL. The system must eliminate data silos and provide an immediate, accurate picture of financial health at the project and portfolio level without manual reconciliation.</p>
+<h3>1.2 Business Vision Statement</h3>
+<p>"An integrated construction business management platform that connects the complete project lifecycle—from tendering and estimation through construction execution, commercial management, procurement, workforce, subcontractors, financial accounting, tax compliance and project closeout—while maintaining real-time visibility of project cost, revenue, cash flow and profitability."</p>
+<h3>1.3 Supported Business Models</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Business Model</th>
+<th style="text-align: left;">Examples</th>
+<th style="text-align: left;">Key System Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>General Building Contractor</strong></td>
+<td style="text-align: left;">Commercial buildings, residential estates, hospitals, schools.</td>
+<td style="text-align: left;">Extensive subcontract management, detailed BOQ tracking, robust variation management, JBC contract compliance.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Civil Engineering Contractor</strong></td>
+<td style="text-align: left;">Roads, bridges, dams, water infrastructure, earthworks.</td>
+<td style="text-align: left;">Heavy equipment tracking &amp; utilization, bulk material management, linear progress measurement, FIDIC contract compliance.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Specialist Contractor (MEP)</strong></td>
+<td style="text-align: left;">Electrical, Mechanical, Plumbing, HVAC, Lifts installation.</td>
+<td style="text-align: left;">High-value specialized procurement, complex design integration, lump-sum milestone billing, stringent quality and testing documentation.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Design-and-Build</strong></td>
+<td style="text-align: left;">Turnkey industrial facilities, specialized residential.</td>
+<td style="text-align: left;">Integrated design cost tracking, flexible work breakdown structures, early procurement before final design, phased budgeting.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Developer/Contractor Hybrid</strong></td>
+<td style="text-align: left;">Real estate firms building their own projects.</td>
+<td style="text-align: left;"><em>Note: Sales/Property Management is a separate extension.</em> Needs separation of development costs vs. construction costs, intercompany billing, unit-based cost allocation.</td>
+</tr>
+</tbody>
+</table>
+<h3>1.4 Business Context (Kenya-Specific)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Context Area</th>
+<th style="text-align: left;">Details &amp; Specifications</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Primary Market</strong></td>
+<td style="text-align: left;">Republic of Kenya (with adaptability for East African Community - EAC).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Regulatory Bodies</strong></td>
+<td style="text-align: left;">NCA (National Construction Authority), KRA (Kenya Revenue Authority), NEMA (National Environment Management Authority), DOSHS (Directorate of Occupational Safety and Health Services), PPRA (Public Procurement Regulatory Authority).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tax Regime</strong></td>
+<td style="text-align: left;">VAT (16%), WHT (3% resident, 20% non-resident), PAYE (10-35% graduated), SHIF (2.75%), NSSF Phase 4 (6% Employee + 6% Employer), AHL (1.5% Employee + 1.5% Employer), Corporate Tax (30%), eTIMS integration mandatory.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Contract Standards</strong></td>
+<td style="text-align: left;">JBC (Joint Building Council - private building), FIDIC Red/Yellow/Silver (infrastructure/international), PPRA standard bidding documents (public works).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Measurement Standard</strong></td>
+<td style="text-align: left;">Standard Method of Measurement of Building Works for Eastern Africa, 2nd Edition 2008.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NCA Categories</strong></td>
+<td style="text-align: left;">NCA 1 (Unlimited) through NCA 8 (Up to KES 5M). Influences bidding capacity and levy structures.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Currency &amp; Forex</strong></td>
+<td style="text-align: left;">KES (Kenya Shilling) as base currency. Full multi-currency support required (USD, EUR, GBP) for imported materials, specialist subcontracts, and expat payroll, with real-time exchange rate handling and realized/unrealized gain/loss calculation.</td>
+</tr>
+</tbody>
+</table>
+<h3>1.5 Core Design Principles</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Principle ID</th>
+<th style="text-align: left;">Principle Name</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>DP-001</strong></td>
+<td style="text-align: left;"><strong>Project-Centric Architecture</strong></td>
+<td style="text-align: left;">Every financial and operational transaction must tag a specific project and cost code. The project is the primary dimension of analysis.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DP-002</strong></td>
+<td style="text-align: left;"><strong>Single Point of Data Entry</strong></td>
+<td style="text-align: left;">Data entered at the operational level (e.g., site GRN) flows seamlessly to the general ledger without manual re-entry by finance.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DP-003</strong></td>
+<td style="text-align: left;"><strong>Real-Time Committed Cost Visibility</strong></td>
+<td style="text-align: left;">Purchase Orders and Subcontract Awards immediately hit the project budget as committed costs, preventing budget overruns before cash is spent.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DP-004</strong></td>
+<td style="text-align: left;"><strong>Revenue Lifecycle Distinction</strong></td>
+<td style="text-align: left;">Clear systemic separation of Work Done (Earned) vs. Certified (Approved) vs. Billed (Invoiced/Taxed) vs. Collected (Cash).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DP-005</strong></td>
+<td style="text-align: left;"><strong>Comprehensive Cost Lifecycle</strong></td>
+<td style="text-align: left;">Cost reporting must show Actual Cost (invoiced/paid) + Accrued Cost (received but not invoiced) + Committed Cost (ordered) + Forecast to Complete.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DP-006</strong></td>
+<td style="text-align: left;"><strong>Configuration-Driven Compliance</strong></td>
+<td style="text-align: left;">Tax rates, bands, and regulatory thresholds (KRA, NCA) must be configurable parameters, not hardcoded, to handle annual finance act changes seamlessly.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DP-007</strong></td>
+<td style="text-align: left;"><strong>Appropriate Engineering</strong></td>
+<td style="text-align: left;">The UI/UX must be accessible for site clerks (mobile-friendly, low bandwidth) while providing complex analytical power for head office QS and Finance.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DP-008</strong></td>
+<td style="text-align: left;"><strong>Tri-Ledger Architecture</strong></td>
+<td style="text-align: left;">The system maintains distinct synchronized ledgers: Cost Ledger (operational), Commitment Ledger (procurement/subcontracts), and Financial General Ledger.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DP-009</strong></td>
+<td style="text-align: left;"><strong>Real-Time Visibility Without Consolidation</strong></td>
+<td style="text-align: left;">Dashboards and reports draw directly from transactional data; no overnight batch processing or manual spreadsheet consolidation is required for up-to-date reporting.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DP-010</strong></td>
+<td style="text-align: left;"><strong>Immutable Audit Trail</strong></td>
+<td style="text-align: left;">Every financial event is permanently logged with user ID, timestamp, and before/after states. Deletions of posted financial records are prohibited; corrections require reversal journals.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>SECTION 2: PRIMARY BUSINESS ENTITIES &amp; DOMAIN MODEL</h2>
+<h3>2.1 Business Entity Hierarchy</h3>
+<pre><code class="language-text">COMPANY (Legal Entity)
+│
+├── CLIENTS (Project Owners/Developers)
+│
+├── VENDORS
+│   ├── Suppliers (Material/Equipment Providers)
+│   └── Subcontractors (Specialist Trades)
+│
+├── EMPLOYEES (Staff &amp; Casual Labor)
+│
+└── PROJECTS (The core operational unit)
+    │
+    ├── CONTRACT (Legal Agreement, Terms, Bonds)
+    │
+    ├── BUDGET &amp; COST CODES (Financial Control Structure)
+    │   ├── Phases
+    │   ├── Cost Types (Material, Labor, Plant, Subcontract, Overhead)
+    │   └── Activities
+    │
+    ├── BILL OF QUANTITIES (BOQ) (Revenue &amp; Measurement Structure)
+    │   ├── Preliminaries
+    │   ├── Elements (Substructure, Superstructure, etc.)
+    │   └── Items (Specific measurable tasks)
+    │
+    ├── PROCUREMENT (Requisitions, POs, Receipts)
+    ├── SUBCONTRACTS (Agreements, Valuations, Certificates)
+    ├── VARIATIONS (Site Instructions, Financial Impacts)
+    ├── PROGRESS &amp; BILLING (Measurements, Valuations, IPCs, Invoices)
+    └── ASSETS/EQUIPMENT (Allocated machinery)
+</code></pre>
+<h3>2.2 The Project Digital Twin</h3>
+<p>The ERP acts as the "Digital Twin" of the physical project. Every physical action on site has a corresponding digital transaction.</p>
+<ul>
+<li><strong>Physical:</strong> Truck delivers 500 bags of Simba Cement.</li>
+<li><strong>Digital:</strong> Goods Receipt Note (GRN) created -&gt; Updates Site Inventory -&gt; Reduces PO Commitment -&gt; Accrues Project Cost -&gt; Flags AP for pending invoice.</li>
+<li><strong>Physical:</strong> Wall is built.</li>
+<li><strong>Digital:</strong> QS enters measurement against BOQ item -&gt; Earned Value increases -&gt; Drives next Valuation/Certificate.</li>
+</ul>
+<p>The digital representation encompasses: Contract Terms, BOQ, Budget, Schedule, Document Control, Procurement Pipeline, Inventory, Labor Allocation, Equipment Utilization, Subcontractor Progress, Variations, Claims, Quality/Safety Logs, Billing Cycle, Receivables, Costs, Commitments, Work in Progress (WIP), Cash Flow Projections, and Profitability Analysis.</p>
+<h3>2.3 Core Domain Model (Data Schema)</h3>
+<h4>2.3.1 Company Master (<code>sys_companies</code>)</h4>
+<p>Defines the primary operating legal entity.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field Name</th>
+<th style="text-align: left;">Data Type</th>
+<th style="text-align: left;">Constraints</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>company_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">PRIMARY KEY</td>
+<td style="text-align: left;">Unique identifier.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>legal_name</code></td>
+<td style="text-align: left;">VARCHAR(255)</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Registered name of the company.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>registration_no</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Certificate of Incorporation number.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kra_pin</code></td>
+<td style="text-align: left;">VARCHAR(11)</td>
+<td style="text-align: left;">NOT NULL, UNIQUE</td>
+<td style="text-align: left;">KRA PIN format: P/A + 9 digits + letter (e.g., P051234567Z).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>vat_registration_no</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">VAT registration (often same as PIN, but distinct logic).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nca_licence_no</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">National Construction Authority registration.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nca_category</code></td>
+<td style="text-align: left;">ENUM</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">NCA1, NCA2, NCA3, NCA4, NCA5, NCA6, NCA7, NCA8.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>base_currency</code></td>
+<td style="text-align: left;">CHAR(3)</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Default 'KES'. ISO 4217 code.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>fiscal_year_start</code></td>
+<td style="text-align: left;">DATE</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">E.g., Jan 1 or Jul 1.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>fiscal_year_end</code></td>
+<td style="text-align: left;">DATE</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">E.g., Dec 31 or Jun 30.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>default_retention_pct</code></td>
+<td style="text-align: left;">DECIMAL(5,2)</td>
+<td style="text-align: left;">DEFAULT 10.00</td>
+<td style="text-align: left;">Standard retention percentage.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>default_dlp_months</code></td>
+<td style="text-align: left;">INT</td>
+<td style="text-align: left;">DEFAULT 6</td>
+<td style="text-align: left;">Default Defects Liability Period.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>country</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;">DEFAULT 'Kenya'</td>
+<td style="text-align: left;">Operating country.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>county</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Registered county (e.g., Nairobi, Mombasa).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>physical_address</code></td>
+<td style="text-align: left;">TEXT</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Principal place of business.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>postal_address</code></td>
+<td style="text-align: left;">VARCHAR(255)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">P.O. Box details.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>phone</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Primary contact number.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>email</code></td>
+<td style="text-align: left;">VARCHAR(255)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Official corporate email.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>logo_url</code></td>
+<td style="text-align: left;">VARCHAR(512)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">URL to company logo for reports/invoices.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>created_at</code></td>
+<td style="text-align: left;">TIMESTAMP</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">System audit timestamp.</td>
+</tr>
+</tbody>
+</table>
+<h4>2.3.2 Project Master (<code>sys_projects</code>)</h4>
+<p>The central node for all operational and financial data.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field Name</th>
+<th style="text-align: left;">Data Type</th>
+<th style="text-align: left;">Constraints</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>project_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">PRIMARY KEY</td>
+<td style="text-align: left;">Unique identifier.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>project_name</code></td>
+<td style="text-align: left;">VARCHAR(255)</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Descriptive name (e.g., "Kileleshwa 15-Story Residential").</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>project_code</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">NOT NULL, UNIQUE</td>
+<td style="text-align: left;">Internal shorthand code (e.g., "KIL-001").</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>client_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FOREIGN KEY</td>
+<td style="text-align: left;">Link to <code>sys_clients</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>contract_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FOREIGN KEY</td>
+<td style="text-align: left;">Link to <code>sys_contracts</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>project_type</code></td>
+<td style="text-align: left;">ENUM</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Building, Civil, MEP, Design-Build.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>status</code></td>
+<td style="text-align: left;">ENUM</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Tender, Active, Suspended, Completed, Closed.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>location_county</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Kenyan county for site location.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>location_details</code></td>
+<td style="text-align: left;">TEXT</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Specific site address/coordinates.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pm_user_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FOREIGN KEY</td>
+<td style="text-align: left;">Project Manager responsible.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>qs_user_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FOREIGN KEY</td>
+<td style="text-align: left;">Project Quantity Surveyor responsible.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>original_contract_value</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Initial signed contract sum.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>current_contract_value</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Includes approved variations.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>forecast_final_cost</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Dynamic calculated or manually overridden EAC.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>forecast_profit</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Derived: current_contract_value - forecast_final_cost.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nca_reg_no</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Project-specific NCA registration number.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nema_eia_no</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">NEMA Environmental Impact Assessment license.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>doshs_reg_no</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">DOSHS workplace registration number.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>start_date</code></td>
+<td style="text-align: left;">DATE</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Official site handover/commencement date.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>planned_completion</code></td>
+<td style="text-align: left;">DATE</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Contractual completion date (adjusted for EOTs).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>actual_completion</code></td>
+<td style="text-align: left;">DATE</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Practical completion certificate date.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>retention_pct</code></td>
+<td style="text-align: left;">DECIMAL(5,2)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Project specific retention deduction.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>advance_pct</code></td>
+<td style="text-align: left;">DECIMAL(5,2)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Advance payment percentage.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>base_currency</code></td>
+<td style="text-align: left;">CHAR(3)</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Usually matches company, but can vary.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>created_at</code></td>
+<td style="text-align: left;">TIMESTAMP</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">System audit timestamp.</td>
+</tr>
+</tbody>
+</table>
+<h4>2.3.3 Contract Master (<code>sys_contracts</code>)</h4>
+<p>Legal and commercial parameters governing the project.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field Name</th>
+<th style="text-align: left;">Data Type</th>
+<th style="text-align: left;">Constraints</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>contract_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">PRIMARY KEY</td>
+<td style="text-align: left;">Unique identifier.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>project_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FOREIGN KEY</td>
+<td style="text-align: left;">Link to <code>sys_projects</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>client_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FOREIGN KEY</td>
+<td style="text-align: left;">Link to <code>sys_clients</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>contract_no</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Official client/consultant reference.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>contract_type</code></td>
+<td style="text-align: left;">ENUM</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">JBC, FIDIC-RED, FIDIC-YELLOW, FIDIC-SILVER, PPRA, Other.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>original_value</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Initial agreed sum.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>approved_variations</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;">DEFAULT 0</td>
+<td style="text-align: left;">Sum of approved variation orders.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>current_value</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Computed: original_value + approved_variations.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>retention_pct</code></td>
+<td style="text-align: left;">DECIMAL(5,2)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Standard is 10%.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>retention_cap_pct</code></td>
+<td style="text-align: left;">DECIMAL(5,2)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Max retention limit (usually 5% of contract value).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>advance_pct</code></td>
+<td style="text-align: left;">DECIMAL(5,2)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">E.g., 20% advance mobilization.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>advance_guarantee_ref</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">APG bank reference.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>performance_bond_pct</code></td>
+<td style="text-align: left;">DECIMAL(5,2)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Typically 10%.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>insurance_car</code></td>
+<td style="text-align: left;">BOOLEAN</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Contractors All Risk policy active?</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>insurance_tpl</code></td>
+<td style="text-align: left;">BOOLEAN</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Third Party Liability active?</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>insurance_wiba</code></td>
+<td style="text-align: left;">BOOLEAN</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">WIBA (Work Injury Benefits Act) active?</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dlp_months</code></td>
+<td style="text-align: left;">INT</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Defects Liability Period (e.g., 6, 12).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>payment_terms_days</code></td>
+<td style="text-align: left;">INT</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">E.g., 30 days after certificate.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ld_rate_per_day</code></td>
+<td style="text-align: left;">DECIMAL(12,2)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Liquidated Damages rate for delays.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>contract_date</code></td>
+<td style="text-align: left;">DATE</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Date of signing.</td>
+</tr>
+</tbody>
+</table>
+<h4>2.3.4 Cost Code Structure (<code>sys_cost_codes</code>)</h4>
+<p>The hierarchical structure for budgeting and cost tracking (WBS).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field Name</th>
+<th style="text-align: left;">Data Type</th>
+<th style="text-align: left;">Constraints</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>code_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">PRIMARY KEY</td>
+<td style="text-align: left;">Unique identifier.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>project_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FOREIGN KEY</td>
+<td style="text-align: left;">Link to project.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>parent_code_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FOREIGN KEY</td>
+<td style="text-align: left;">Self-referencing for hierarchy.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>level</code></td>
+<td style="text-align: left;">INT</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">1=Phase/Zone, 2=WBS Group, 3=Activity/Task.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>code</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Alphanumeric (e.g., "03-CONC", "SUB-01").</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>description</code></td>
+<td style="text-align: left;">VARCHAR(255)</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">E.g., "Foundation Concrete C25".</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cost_type</code></td>
+<td style="text-align: left;">ENUM</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Material, Labour, Equipment, Subcontract, Transport, Professional, Overhead, Other.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>budget_amount</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;">DEFAULT 0</td>
+<td style="text-align: left;">Original baseline budget.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>actual_amount</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;">DEFAULT 0</td>
+<td style="text-align: left;">Paid/Invoiced costs.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>committed_amount</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;">DEFAULT 0</td>
+<td style="text-align: left;">Open POs and Subcontracts.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>accrued_amount</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;">DEFAULT 0</td>
+<td style="text-align: left;">Received materials not yet invoiced.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>forecast_amount</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;">DEFAULT 0</td>
+<td style="text-align: left;">Estimated cost to complete.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>SECTION 3: END-TO-END BUSINESS PROCESS</h2>
+<h3>3.1 Complete Lifecycle Flow</h3>
+<ol>
+<li><strong>Business Development &amp; Opportunity:</strong> CRM tracking of leads, relationships with developers, architects, and government agencies.</li>
+<li><strong>Tender &amp; Estimation:</strong> Receiving drawings. QS extracts quantities (Take-off). Building up rates (Material + Labor + Plant + Overheads = Unit Rate).</li>
+<li><strong>BOQ &amp; Tender Pricing:</strong> Generating the priced Bill of Quantities.</li>
+<li><strong>Bid Approval &amp; Submission:</strong> Director review of margins. Bid bond generation.</li>
+<li><strong>Award &amp; Contract:</strong> Receipt of Letter of Award. Contract signing. Handover to execution team.</li>
+<li><strong>Project Creation:</strong> System setup, defining cost codes, importing the awarded budget.</li>
+<li><strong>Resource Planning &amp; Schedule:</strong> Linking BOQ items to timeline (Gantt) and determining resource requirements over time.</li>
+<li><strong>Procurement:</strong> Generating Purchase Requisitions (PR) based on budget limits -&gt; converting to Purchase Orders (PO) sent to suppliers.</li>
+<li><strong>Material Receipt:</strong> Goods arriving on site. GRN entry against PO.</li>
+<li><strong>Site Inventory:</strong> Materials held in site stores.</li>
+<li><strong>Labor &amp; Equipment:</strong> Tracking daily attendance (Muster Roll), equipment hours (Log sheets). Allocation to cost codes.</li>
+<li><strong>Subcontractors:</strong> Awarding packages (e.g., Electrical) to subbies.</li>
+<li><strong>Construction &amp; Daily Reports:</strong> Physical execution documented via site diaries.</li>
+<li><strong>Measurement &amp; Progress:</strong> QS measures work done on site periodically (usually monthly).</li>
+<li><strong>Variations:</strong> Identifying scope changes, pricing them, submitting for approval.</li>
+<li><strong>Valuation:</strong> Compiling measurement + materials on site + variations into an Application for Payment.</li>
+<li><strong>Certification:</strong> Consultant/Architect reviews and issues a Payment Certificate (IPC).</li>
+<li><strong>Progress Billing:</strong> Generating tax invoice (eTIMS compliant) based on the Certificate, handling retention and advance recovery deductions.</li>
+<li><strong>Receivables &amp; Collection:</strong> Aging AR, sending statements, receiving cash.</li>
+<li><strong>Tax &amp; General Ledger:</strong> Posting all transactions to financial accounts, computing VAT, WHT, PAYE.</li>
+<li><strong>WIP &amp; Cost to Complete:</strong> Monthly management accounts recognizing revenue based on percentage of completion.</li>
+<li><strong>Project Profitability:</strong> Constant monitoring of margins (CVR - Cost Value Reconciliation).</li>
+<li><strong>Final Account:</strong> Agreeing final remeasurement and all variations.</li>
+<li><strong>Handover &amp; Defects Liability:</strong> Practical completion, managing snags during DLP.</li>
+<li><strong>Final Retention:</strong> Billing the released moiety of retention after DLP ends.</li>
+<li><strong>Project Closeout:</strong> Archiving, final profitability analysis, releasing teams.</li>
+</ol>
+<h3>3.2 The 5 Critical Transaction Flows</h3>
+<h4>Flow 1: Material Purchase &amp; Consumption</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Transaction</th>
+<th style="text-align: left;">System Module</th>
+<th style="text-align: left;">Financial Impact (Dr/Cr)</th>
+<th style="text-align: left;">Triggered Records</th>
+<th style="text-align: left;">Kenyan Tax Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Purchase Requisition (PR)</td>
+<td style="text-align: left;">Procurement</td>
+<td style="text-align: left;">None (Checks Budget)</td>
+<td style="text-align: left;">PR Record</td>
+<td style="text-align: left;">N/A</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Purchase Order (PO)</td>
+<td style="text-align: left;">Procurement</td>
+<td style="text-align: left;">None (Increases Committed Cost)</td>
+<td style="text-align: left;">PO Record</td>
+<td style="text-align: left;">N/A</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Goods Receipt (GRN)</td>
+<td style="text-align: left;">Inventory/Site</td>
+<td style="text-align: left;">Dr Inventory<br>Cr GRN Clearing</td>
+<td style="text-align: left;">Inventory Ledger, Delivery Note Match</td>
+<td style="text-align: left;">N/A</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Supplier Invoice</td>
+<td style="text-align: left;">AP / Finance</td>
+<td style="text-align: left;">Dr GRN Clearing<br>Dr Input VAT<br>Cr Accounts Payable (Supplier)</td>
+<td style="text-align: left;">AP Ledger, Invoice Record</td>
+<td style="text-align: left;">Input VAT claimable if valid eTIMS invoice.</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Payment</td>
+<td style="text-align: left;">Cash/Bank</td>
+<td style="text-align: left;">Dr Accounts Payable<br>Cr Bank</td>
+<td style="text-align: left;">Payment Voucher</td>
+<td style="text-align: left;">WHT deducted if applicable (e.g., transport).</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">Material Issue to Site</td>
+<td style="text-align: left;">Site Management</td>
+<td style="text-align: left;">Dr WIP/Project Cost<br>Cr Inventory</td>
+<td style="text-align: left;">Cost Ledger Entry</td>
+<td style="text-align: left;">N/A</td>
+</tr>
+</tbody>
+</table>
+<h4>Flow 2: Labor &amp; Payroll</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Transaction</th>
+<th style="text-align: left;">System Module</th>
+<th style="text-align: left;">Financial Impact (Dr/Cr)</th>
+<th style="text-align: left;">Triggered Records</th>
+<th style="text-align: left;">Kenyan Tax Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Daily Attendance</td>
+<td style="text-align: left;">Time &amp; Attendance</td>
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">Muster Roll</td>
+<td style="text-align: left;">N/A</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Timesheet Allocation</td>
+<td style="text-align: left;">Labor Management</td>
+<td style="text-align: left;">None (Allocates hours to Cost Codes)</td>
+<td style="text-align: left;">Labor Cost Allocation</td>
+<td style="text-align: left;">N/A</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Payroll Run</td>
+<td style="text-align: left;">HR/Payroll</td>
+<td style="text-align: left;">Dr Payroll Expense (Project Cost)<br>Cr Net Pay Payable<br>Cr Statutory Payables</td>
+<td style="text-align: left;">Payslips, Master Roll</td>
+<td style="text-align: left;">Calculates PAYE, SHIF, NSSF, AHL based on KRA bands.</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Salary Payment</td>
+<td style="text-align: left;">Cash/Bank</td>
+<td style="text-align: left;">Dr Net Pay Payable<br>Cr Bank</td>
+<td style="text-align: left;">Payment Vouchers</td>
+<td style="text-align: left;">N/A</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Statutory Remittance</td>
+<td style="text-align: left;">Finance</td>
+<td style="text-align: left;">Dr Statutory Payables<br>Cr Bank</td>
+<td style="text-align: left;">Returns (P10)</td>
+<td style="text-align: left;">Due 9th of following month to KRA.</td>
+</tr>
+</tbody>
+</table>
+<h4>Flow 3: Subcontractor Management</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Transaction</th>
+<th style="text-align: left;">System Module</th>
+<th style="text-align: left;">Financial Impact (Dr/Cr)</th>
+<th style="text-align: left;">Triggered Records</th>
+<th style="text-align: left;">Kenyan Tax Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Subcontract Award</td>
+<td style="text-align: left;">Commercial</td>
+<td style="text-align: left;">None (Increases Committed Cost)</td>
+<td style="text-align: left;">Subcontract Agreement</td>
+<td style="text-align: left;">N/A</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Measurement/Valuation</td>
+<td style="text-align: left;">Commercial</td>
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">Sub. Valuation Record</td>
+<td style="text-align: left;">N/A</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Subcontract Certificate</td>
+<td style="text-align: left;">Commercial</td>
+<td style="text-align: left;">Dr Subcontract Expense (Project Cost)<br>Dr Input VAT<br>Cr Subcontract Payable<br>Cr Retention Payable</td>
+<td style="text-align: left;">Sub. Certificate</td>
+<td style="text-align: left;">Determines Input VAT.</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Payment</td>
+<td style="text-align: left;">AP / Finance</td>
+<td style="text-align: left;">Dr Subcontract Payable<br>Cr WHT Payable<br>Cr Bank</td>
+<td style="text-align: left;">Payment Voucher</td>
+<td style="text-align: left;">Withholding Tax (WHT) of 3% or 5% deducted and remitted to KRA.</td>
+</tr>
+</tbody>
+</table>
+<h4>Flow 4: Client Revenue</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Transaction</th>
+<th style="text-align: left;">System Module</th>
+<th style="text-align: left;">Financial Impact (Dr/Cr)</th>
+<th style="text-align: left;">Triggered Records</th>
+<th style="text-align: left;">Kenyan Tax Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Application/Valuation</td>
+<td style="text-align: left;">Commercial</td>
+<td style="text-align: left;">None (Updates Earned Value)</td>
+<td style="text-align: left;">Valuation Report</td>
+<td style="text-align: left;">N/A</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">IPC Received</td>
+<td style="text-align: left;">Commercial</td>
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">Certificate Record</td>
+<td style="text-align: left;">N/A</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Client Invoice</td>
+<td style="text-align: left;">AR / Finance</td>
+<td style="text-align: left;">Dr Accounts Receivable<br>Dr Retention Receivable<br>Cr Project Revenue<br>Cr Output VAT</td>
+<td style="text-align: left;">Invoice, eTIMS Sync</td>
+<td style="text-align: left;">Generates eTIMS CU signature. Output VAT 16% recognized.</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Collection</td>
+<td style="text-align: left;">Cash/Bank</td>
+<td style="text-align: left;">Dr Bank<br>Dr WHT Receivable (if client withheld)<br>Cr Accounts Receivable</td>
+<td style="text-align: left;">Receipt</td>
+<td style="text-align: left;">Client may withhold VAT (WHVAT 2%) and WHT (3%).</td>
+</tr>
+</tbody>
+</table>
+<h4>Flow 5: Variation Management</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Transaction</th>
+<th style="text-align: left;">System Module</th>
+<th style="text-align: left;">Financial Impact (Dr/Cr)</th>
+<th style="text-align: left;">Triggered Records</th>
+<th style="text-align: left;">Kenyan Tax Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Site Instruction (SI)</td>
+<td style="text-align: left;">Engineering</td>
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">SI Record</td>
+<td style="text-align: left;">N/A</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Cost Estimate</td>
+<td style="text-align: left;">Commercial</td>
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">Variation Estimate</td>
+<td style="text-align: left;">N/A</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Approval</td>
+<td style="text-align: left;">Commercial</td>
+<td style="text-align: left;">None (Updates Contract Value &amp; Budget)</td>
+<td style="text-align: left;">Approved VO</td>
+<td style="text-align: left;">N/A</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Execution &amp; Measure</td>
+<td style="text-align: left;">Site/Commercial</td>
+<td style="text-align: left;">Standard Cost impacts</td>
+<td style="text-align: left;">Measurement Record</td>
+<td style="text-align: left;">N/A</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Billing</td>
+<td style="text-align: left;">AR</td>
+<td style="text-align: left;">Same as Flow 4</td>
+<td style="text-align: left;">Included in IPC</td>
+<td style="text-align: left;">Standard VAT applies.</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 Financial Control Matrix</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Management Question</th>
+<th style="text-align: left;">System Source</th>
+<th style="text-align: left;">Calculation Logic</th>
+<th style="text-align: left;">Report Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>What did we budget?</strong></td>
+<td style="text-align: left;"><code>sys_cost_codes</code></td>
+<td style="text-align: left;">Sum of <code>budget_amount</code></td>
+<td style="text-align: left;">Baseline Budget Report</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>What have we spent?</strong></td>
+<td style="text-align: left;"><code>sys_cost_codes</code>, GL</td>
+<td style="text-align: left;">Sum of Invoices + Payroll + Subcontract Certs</td>
+<td style="text-align: left;">Actual Cost Report</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>What are we committed to?</strong></td>
+<td style="text-align: left;">Procurement, Subcontracts</td>
+<td style="text-align: left;">Open POs + Uncertified Subcontract balance</td>
+<td style="text-align: left;">Commitment Ledger</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>What have we accrued?</strong></td>
+<td style="text-align: left;">Inventory/Site</td>
+<td style="text-align: left;">GRNs received but not invoiced</td>
+<td style="text-align: left;">Accruals Report</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>What is our total exposure?</strong></td>
+<td style="text-align: left;">System Calculation</td>
+<td style="text-align: left;">Actual Cost + Committed Cost + Accrued Cost</td>
+<td style="text-align: left;">Cost Exposure Report</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>What remains to spend?</strong></td>
+<td style="text-align: left;">System Calculation</td>
+<td style="text-align: left;">Budget - Total Exposure</td>
+<td style="text-align: left;">Cost to Complete (CTC)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>What have we earned?</strong></td>
+<td style="text-align: left;">BOQ/Measurement</td>
+<td style="text-align: left;">BOQ Rates × Physical Progress Qty</td>
+<td style="text-align: left;">Earned Value Report</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>What has been certified?</strong></td>
+<td style="text-align: left;"><code>sys_contracts</code>, IPCs</td>
+<td style="text-align: left;">Sum of Gross Valuation in Approved IPCs</td>
+<td style="text-align: left;">Certification Summary</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>What have we billed?</strong></td>
+<td style="text-align: left;">AR Ledger</td>
+<td style="text-align: left;">Sum of Client Tax Invoices</td>
+<td style="text-align: left;">Invoiced Revenue Report</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>What have we collected?</strong></td>
+<td style="text-align: left;">Bank/AR Ledger</td>
+<td style="text-align: left;">Cash Receipts applied to Invoices</td>
+<td style="text-align: left;">Cash Flow / AR Aging</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>What do we owe?</strong></td>
+<td style="text-align: left;">AP Ledger</td>
+<td style="text-align: left;">Unpaid Supplier &amp; Subcontractor Invoices</td>
+<td style="text-align: left;">AP Aging Report</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>What tax do we owe?</strong></td>
+<td style="text-align: left;">GL (Liability Accounts)</td>
+<td style="text-align: left;">Output VAT - Input VAT; accrued PAYE/WHT/etc.</td>
+<td style="text-align: left;">Tax Position Dashboard</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Are we over/under-billed?</strong></td>
+<td style="text-align: left;">WIP Calculation</td>
+<td style="text-align: left;">Earned Value - Invoiced Value</td>
+<td style="text-align: left;">WIP Schedule</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Will we make margin?</strong></td>
+<td style="text-align: left;">Project Master</td>
+<td style="text-align: left;">Forecast Revenue - Forecast Final Cost</td>
+<td style="text-align: left;">CVR (Cost Value Rec.)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>What is our cash position?</strong></td>
+<td style="text-align: left;">Bank Ledger</td>
+<td style="text-align: left;">Bank Balance + AR - AP</td>
+<td style="text-align: left;">Treasury Dashboard</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>SECTION 4: IMPLEMENTATION TIERS</h2>
+<p>To ensure successful adoption, the system is structured into phased deployment tiers.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tier</th>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Modules &amp; Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Tier 1</strong></td>
+<td style="text-align: left;">Core / Must Have</td>
+<td style="text-align: left;"><strong>Financials:</strong> GL, AP, AR, Cashbook, Multi-currency, Tax Engine.<br><strong>Project Master:</strong> Setup, Contracts, Cost Codes.<br><strong>Procurement:</strong> PR, PO, GRN.<br><strong>Basic HR:</strong> Employee Master, Payroll (KRA compliant).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 2</strong></td>
+<td style="text-align: left;">Critical Operational</td>
+<td style="text-align: left;"><strong>Commercial:</strong> BOQ, Subcontractor Management, Valuations, IPCs, Variations.<br><strong>Inventory:</strong> Site Stores, Issue to WIP, Inter-site transfers.<br><strong>Plant/Equipment:</strong> Asset Register, Utilization logs, Cost allocation.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 3</strong></td>
+<td style="text-align: left;">Advanced / Future</td>
+<td style="text-align: left;"><strong>Estimation:</strong> Bid preparation, rate build-ups.<br><strong>Advanced HR:</strong> Time &amp; Attendance (Biometrics), Leave, Recruitment.<br><strong>Document Management:</strong> RFI, Submittals, Drawing revisions.<br><strong>Analytics:</strong> Advanced PowerBI integration, Predictive forecasting.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>SECTION 5: KENYAN REGULATORY COMPLIANCE ENGINE</h2>
+<h3>5.1 Configuration-Driven Tax Framework</h3>
+<p>Tax regulations in Kenya change frequently (usually annually via the Finance Act). The system MUST avoid hardcoding any tax rates, limits, or bands. </p>
+<p><strong>Tax Configuration Schema (<code>sys_tax_config</code>)</strong></p>
+<ul>
+<li><code>tax_type</code>: ENUM (VAT, WHT, PAYE, NSSF, SHIF, AHL, Corp).</li>
+<li><code>effective_date</code>: DATE (Allows historical accuracy and future staging).</li>
+<li><code>rate</code>: DECIMAL (Percentage).</li>
+<li><code>threshold</code>: DECIMAL (Monetary limits, e.g., NSSF LEL/UEL).</li>
+<li><code>taxable_base</code>: Formula string or ENUM determining what the rate applies to.</li>
+<li><code>exemption_conditions</code>: JSON logic for exemptions.</li>
+<li><code>gl_account</code>: UUID (Target liability/expense account).</li>
+<li><code>kra_return_code</code>: String matching KRA iTax formats.</li>
+<li><code>authority</code>: ENUM (KRA, NSSF, SHA).</li>
+</ul>
+<h3>5.2 KRA Electronic Tax Invoice Management (eTIMS)</h3>
+<p>The Kenya Revenue Authority mandates that all VAT-registered taxpayers onboard eTIMS. The ERP must act as the primary billing engine, communicating with KRA in real-time.</p>
+<p><strong>Integration Architecture:</strong></p>
+<ul>
+<li><strong>VSCU (Virtual Sales Control Unit):</strong> Preferred for software-to-software integration via API.</li>
+<li><strong>Technical Flow:</strong> <ol>
+<li>User finalizes Client Invoice in ERP.</li>
+<li>ERP constructs JSON payload conforming to KRA specifications.</li>
+<li>ERP POSTs to <code>api/invoice/insert</code> (KRA middleware).</li>
+<li>KRA validates format and VAT calculations.</li>
+<li>KRA generates cryptographic CU Signature and QR Code URL.</li>
+<li>ERP saves signature/URL and prints them on the final PDF invoice.</li>
+</ol>
+</li>
+<li><strong>Offline Handling:</strong> The law allows a 24-hour window for offline generation. If the API fails (network issue), the system queues the invoice as <code>PENDING</code>, prints a provisional invoice, and a background worker retries syncing to KRA.</li>
+</ul>
+<p><strong>Data Schema: <code>tax_etims_transactions</code></strong></p>
+<ul>
+<li><code>transaction_id</code>: UUID (Primary Key)</li>
+<li><code>invoice_no</code>: VARCHAR (Internal ERP reference)</li>
+<li><code>cu_invoice_no</code>: VARCHAR (KRA generated sequential number)</li>
+<li><code>buyer_pin</code>: VARCHAR (Client's KRA PIN)</li>
+<li><code>total_taxable_amount</code>: DECIMAL(18,2)</li>
+<li><code>vat_amount</code>: DECIMAL(18,2)</li>
+<li><code>qr_code_url</code>: TEXT (Embedded in PDF)</li>
+<li><code>status</code>: ENUM (PENDING, SYNCED, FAILED, CANCELLED)</li>
+<li><code>error_message</code>: TEXT</li>
+<li><code>retry_count</code>: INT</li>
+<li><code>created_at</code>: TIMESTAMP</li>
+</ul>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li><strong>FR-TAX-001:</strong> System must validate Client PIN format before attempting eTIMS sync.</li>
+<li><strong>FR-TAX-002:</strong> System must embed eTIMS QR code, CU Number, and Date/Time on generated PDF invoices.</li>
+<li><strong>FR-TAX-003:</strong> System must support Credit Notes via eTIMS, referencing the original CU Invoice Number.</li>
+<li><strong>FR-TAX-004:</strong> System must queue failed transactions and retry every 15 minutes.</li>
+<li><strong>FR-TAX-005:</strong> System must alert finance users if an invoice is pending sync for &gt;12 hours.</li>
+<li><strong>FR-TAX-006:</strong> System must not allow printing of final 'Tax Invoice' without a valid CU signature, otherwise print 'Proforma Invoice'.</li>
+<li><strong>FR-TAX-007:</strong> Total VAT amount sent to eTIMS must exactly match the GL VAT liability posting.</li>
+<li><strong>FR-TAX-008:</strong> VSCU integration must authenticate using KRA provided branch/device keys.</li>
+<li><strong>FR-TAX-009:</strong> Support for 0% (zero-rated) and Exempt VAT categories in eTIMS payload.</li>
+<li><strong>FR-TAX-010:</strong> System must log raw API request/response for KRA audit purposes.</li>
+</ul>
+<h3>5.3 Value Added Tax (VAT)</h3>
+<ul>
+<li><strong>Current Standard Rate:</strong> 16%.</li>
+<li><strong>Zero-rated supplies:</strong> Specific materials like specialized solar equipment, export services.</li>
+<li><strong>Exempt supplies:</strong> Sale of land/buildings, specific financial services.</li>
+<li><strong>Input VAT Recovery:</strong> Construction company buying materials claims input VAT if the supplier issues a valid eTIMS invoice.</li>
+<li><strong>Output VAT:</strong> On client invoices based on certificates.</li>
+<li><strong>WHVAT (Withholding VAT):</strong> When client is a designated WHVAT agent, they withhold 2% of the 16% VAT and remit directly to KRA.</li>
+<li><strong>Returns:</strong> Due 20th of following month.</li>
+</ul>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li><strong>FR-VAT-001:</strong> Automatic calculation of Input and Output VAT on invoices.</li>
+<li><strong>FR-VAT-002:</strong> Support for WHVAT deduction upon receipt of payment. System to route 2% to <code>WHVAT_Receivable</code> and 14% to bank.</li>
+<li><strong>FR-VAT-003:</strong> System to match <code>WHVAT_Receivable</code> with KRA WHVAT certificates for clearing.</li>
+<li><strong>FR-VAT-004:</strong> Generate VAT return data (Input and Output lists) in exact KRA iTax CSV format.</li>
+<li><strong>FR-VAT-005:</strong> Disallow Input VAT claim if supplier invoice lacks valid eTIMS CU number.</li>
+<li><strong>FR-VAT-006:</strong> Support for proportionate VAT claiming for mixed taxable/exempt projects.</li>
+<li><strong>FR-VAT-007:</strong> Track output VAT by invoice date (tax point) as required by VAT Act.</li>
+<li><strong>FR-VAT-008:</strong> Accrue VAT liability accurately for month-end reporting.</li>
+</ul>
+<h3>5.4 Withholding Tax (WHT)</h3>
+<ul>
+<li>
+<p><strong>WHT Rates Matrix:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Service Type</th>
+<th style="text-align: left;">Rate</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Construction Services</td>
+<td style="text-align: left;">3%</td>
+<td style="text-align: left;">Resident subcontractors.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Professional Services</td>
+<td style="text-align: left;">5%</td>
+<td style="text-align: left;">Architects, Engineers, QS (Resident).</td>
+</tr>
+<tr>
+<td style="text-align: left;">Non-resident Contractors</td>
+<td style="text-align: left;">20%</td>
+<td style="text-align: left;">International firms.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Management/Consultancy</td>
+<td style="text-align: left;">5%</td>
+<td style="text-align: left;">Resident consultants.</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Process:</strong> WHT is deducted at the point of payment, not invoice.</p>
+</li>
+<li><strong>Remittance:</strong> Due 20th of the following month.</li>
+<li><strong>Exemptions:</strong> Suppliers holding valid WHT exemption certificates.</li>
+</ul>
+<p><strong>Functional Requirements:</strong></p>
+<ul>
+<li><strong>FR-WHT-001:</strong> Subcontractor and Vendor setup must include mandatory WHT rate classification.</li>
+<li><strong>FR-WHT-002:</strong> Payment run must automatically deduct WHT based on vendor setup and route to <code>WHT_Payable</code> GL.</li>
+<li><strong>FR-WHT-003:</strong> System must allow recording of WHT Exemption Certificates with valid from/to dates, halting deduction while valid.</li>
+<li><strong>FR-WHT-004:</strong> Generate WHT return data in exact KRA iTax format.</li>
+<li><strong>FR-WHT-005:</strong> Record and apply WHT certificates received from clients against AR.</li>
+<li><strong>FR-WHT-006:</strong> Ensure WHT base amount excludes VAT.</li>
+</ul>
+<h3>5.5 PAYE Computation (2026 Kenya Bands)</h3>
+<p>System must calculate monthly payroll taxes dynamically.</p>
+<p><strong>Current Tax Bands (Monthly KES):</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Income Band (Monthly KES)</th>
+<th style="text-align: left;">Tax Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">First KES 24,000</td>
+<td style="text-align: left;">10%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Next KES 8,333 (24,001-32,333)</td>
+<td style="text-align: left;">25%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Next KES 467,667 (32,334-500,000)</td>
+<td style="text-align: left;">30%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Next KES 300,000 (500,001-800,000)</td>
+<td style="text-align: left;">32.5%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Above KES 800,000</td>
+<td style="text-align: left;">35%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reliefs:</strong></p>
+<ul>
+<li><strong>Personal Relief:</strong> KES 2,400/month.</li>
+<li><strong>Insurance Relief:</strong> 15% of premiums (including SHIF), max KES 5,000/month.</li>
+<li><strong>Mortgage Relief:</strong> up to KES 25,000/month.</li>
+</ul>
+<p><strong>Algorithm:</strong> </p>
+<ol>
+<li><code>Taxable Income</code> = <code>Gross Pay</code> - <code>Deductible NSSF</code> - <code>Mortgage Interest</code>. </li>
+<li>Apply bands to <code>Taxable Income</code> to get <code>Gross Tax</code>. </li>
+<li><code>Net PAYE</code> = <code>Gross Tax</code> - <code>Personal Relief</code> - <code>Insurance Relief</code>.</li>
+</ol>
+<p><strong>Returns:</strong></p>
+<ul>
+<li>Due: 9th of following month.</li>
+<li>Return formats: P10 monthly, P10A annual.</li>
+</ul>
+<h3>5.6 NSSF (National Social Security Fund) - Phase 4 (2026)</h3>
+<ul>
+<li><strong>Tier I:</strong> 6% employee + 6% employer on earnings up to LEL (KES 8,000). Max employee contribution = KES 480. Max employer = KES 480.</li>
+<li><strong>Tier II:</strong> 6% employee + 6% employer on earnings between LEL and UEL (KES 36,000). Max employee = KES 1,680. Max employer = KES 1,680.</li>
+<li><strong>Total Max Per Employee Per Month:</strong> Employee = KES 2,160, Employer = KES 2,160.</li>
+<li><strong>Due:</strong> 9th of following month.</li>
+<li><strong>Return Format:</strong> System must export exact NSSF bulk upload CSV format with Employee NSSF numbers.</li>
+</ul>
+<h3>5.7 SHIF (Social Health Insurance Fund)</h3>
+<ul>
+<li><strong>Rate:</strong> 2.75% of gross salary.</li>
+<li><strong>Limits:</strong> No upper earnings limit or cap.</li>
+<li><strong>Deduction:</strong> Employee deduction only (employer has separate obligation).</li>
+<li><strong>Due:</strong> 9th of following month.</li>
+<li><strong>Calculation Note:</strong> SHIF deduction qualifies for 15% Insurance Relief in PAYE calculation.</li>
+</ul>
+<h3>5.8 Affordable Housing Levy (AHL)</h3>
+<ul>
+<li><strong>Employee Contribution:</strong> 1.5% of gross salary.</li>
+<li><strong>Employer Match:</strong> 1.5% of employee's gross salary.</li>
+<li><strong>Total Burden:</strong> 3% (employee 1.5% + employer 1.5%).</li>
+<li><strong>Due:</strong> 9th of following month.</li>
+<li><strong>Calculation Note:</strong> AHL is calculated on gross pay before any other statutory deductions.</li>
+</ul>
+<h3>5.9 NCA (National Construction Authority) Compliance</h3>
+<p><strong>NCA Registration Categories:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">NCA Category</th>
+<th style="text-align: left;">Works Limit</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">NCA 1</td>
+<td style="text-align: left;">Unlimited</td>
+<td style="text-align: left;">Major infrastructure and large-scale commercial.</td>
+</tr>
+<tr>
+<td style="text-align: left;">NCA 2</td>
+<td style="text-align: left;">Up to KES 500M</td>
+<td style="text-align: left;">Very large projects.</td>
+</tr>
+<tr>
+<td style="text-align: left;">NCA 3</td>
+<td style="text-align: left;">Up to KES 200M</td>
+<td style="text-align: left;">Large projects.</td>
+</tr>
+<tr>
+<td style="text-align: left;">NCA 4</td>
+<td style="text-align: left;">Up to KES 100M</td>
+<td style="text-align: left;">Medium-large projects.</td>
+</tr>
+<tr>
+<td style="text-align: left;">NCA 5</td>
+<td style="text-align: left;">Up to KES 50M</td>
+<td style="text-align: left;">Medium projects.</td>
+</tr>
+<tr>
+<td style="text-align: left;">NCA 6</td>
+<td style="text-align: left;">Up to KES 30M</td>
+<td style="text-align: left;">Small-medium works.</td>
+</tr>
+<tr>
+<td style="text-align: left;">NCA 7</td>
+<td style="text-align: left;">Up to KES 10M</td>
+<td style="text-align: left;">Small works.</td>
+</tr>
+<tr>
+<td style="text-align: left;">NCA 8</td>
+<td style="text-align: left;">Up to KES 5M</td>
+<td style="text-align: left;">Micro/Startup projects.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Project Registration &amp; Levy:</strong></p>
+<ul>
+<li><strong>Project Registration Requirements:</strong> Valid contractor licence, registered subcontractors, registered consultants, approved drawings, planning approvals, regulatory approvals, BOQ, contract.</li>
+<li><strong>NCA Levy:</strong> 0.5% of contract sum for projects &gt; KES 5M.</li>
+</ul>
+<p><strong>System Requirements:</strong></p>
+<ul>
+<li><strong>FR-NCA-001:</strong> Track company NCA registration number and expiry date, with alerts 30 days before expiry.</li>
+<li><strong>FR-NCA-002:</strong> Track and accrue NCA levy payment as a project cost.</li>
+<li><strong>FR-NCA-003:</strong> Record project-specific NCA registration status and compliance certificate number.</li>
+<li><strong>FR-NCA-004:</strong> Prevent issuing POs to subcontractors whose NCA license is expired or invalid in the system.</li>
+</ul>
+<h3>5.10 NEMA &amp; DOSHS Compliance</h3>
+<p><strong>NEMA (Environment):</strong> </p>
+<ul>
+<li>EIA requirement for projects above threshold. </li>
+<li><strong>FR-NEMA-001:</strong> Track EIA licence number, issue date, and expiry. </li>
+<li><strong>FR-NEMA-002:</strong> Trigger automated system alerts 60 days before the annual environmental audit is due.</li>
+</ul>
+<p><strong>DOSHS (Occupational Safety):</strong></p>
+<ul>
+<li>Workplace registration required for all sites.</li>
+<li><strong>FR-DOSH-001:</strong> System must store DOSHS site registration numbers.</li>
+<li><strong>Incident Reporting SLAs:</strong> Fatal incident must be reported within 24 hours. Non-fatal (&gt;3 days incapacity) within 7 days.</li>
+<li><strong>FR-DOSH-002:</strong> Safety module must flag incidents and escalate to management immediately if classified as fatal or severe.</li>
+<li><strong>FR-DOSH-003:</strong> System must auto-populate the statutory Form DOSH 1 using employee data from HR and incident details from the safety module for easy export and submission.</li>
+</ul>
+</body>
+</html>

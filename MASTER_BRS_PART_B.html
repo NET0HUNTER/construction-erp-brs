@@ -1,0 +1,2559 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        font-size: 10pt;
+        color: #1f2937;
+        line-height: 1.5;
+        background-color: #ffffff;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Cover Page Styling */
+    .cover-page {
+        text-align: center;
+        padding-top: 50px;
+        padding-bottom: 50px;
+        page-break-after: always;
+    }
+    
+    .cover-page h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 32pt;
+        color: #0f2e4a;
+        border: none;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+    
+    .cover-page h2 {
+        font-family: 'Inter', sans-serif;
+        font-size: 16pt;
+        color: #4b5563;
+        font-weight: 300;
+        border: none;
+        margin-top: 0;
+        letter-spacing: 1px;
+        page-break-before: auto;
+    }
+
+    /* Executive Typography */
+    h1:not(.cover-page h1) {
+        font-family: 'Playfair Display', serif;
+        font-size: 22pt;
+        color: #0f2e4a;
+        border-bottom: 3px solid #0f2e4a;
+        padding-bottom: 10px;
+        margin-top: 50px;
+        margin-bottom: 25px;
+        page-break-before: always;
+    }
+
+    h2:not(.cover-page h2) {
+        font-family: 'Inter', sans-serif;
+        font-size: 14pt;
+        color: #1e3a8a;
+        font-weight: 600;
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 8px;
+        margin-top: 35px;
+        margin-bottom: 15px;
+        page-break-after: avoid;
+    }
+    
+    /* Auto page break for sections */
+    h2:not(.cover-page h2) { page-break-before: always; }
+    h1 + h2 { page-break-before: auto !important; }
+
+    h3 {
+        font-family: 'Inter', sans-serif;
+        font-size: 12pt;
+        color: #374151;
+        font-weight: 600;
+        margin-top: 25px;
+        margin-bottom: 12px;
+        page-break-after: avoid;
+    }
+
+    p { margin-bottom: 15px; text-align: justify; }
+
+    /* Tables */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        margin-bottom: 30px;
+        font-size: 9pt;
+        page-break-inside: avoid;
+        border: 1.5px solid #0f2e4a; /* Strong outer border */
+    }
+    tr {
+        page-break-inside: avoid;
+    }
+    th, td {
+        padding: 10px 12px;
+        border: 1px solid #9ca3af; /* Borders on ALL sides */
+        text-align: left;
+        vertical-align: top;
+    }
+    th {
+        background-color: #0f2e4a;
+        color: #ffffff;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border: 1px solid #0f2e4a;
+        -webkit-print-color-adjust: exact !important; /* Force background color in print */
+        print-color-adjust: exact !important;
+    }
+    tr:nth-child(even) { 
+        background-color: #f9fafb; 
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    /* Lists - Cleaned up */
+    ul, ol {
+        margin-top: 10px;
+        margin-bottom: 20px;
+        padding-left: 30px;
+    }
+    li {
+        margin-bottom: 8px;
+        padding-left: 5px;
+    }
+    /* Hide stray asterisks if they bleed through */
+    li > p { margin: 0; }
+
+    /* Code Blocks */
+    pre {
+        background-color: #f3f4f6;
+        border-left: 4px solid #0f2e4a;
+        padding: 15px;
+        font-family: Consolas, monospace;
+        font-size: 9pt;
+        white-space: pre-wrap;
+        page-break-inside: avoid;
+    }
+    code {
+        font-family: Consolas, monospace;
+        background-color: #f3f4f6;
+        padding: 2px 4px;
+        border-radius: 3px;
+        font-size: 9pt;
+        color: #991b1b;
+    }
+
+    /* Print Settings */
+    @media print {
+        body { padding: 0; max-width: 100%; }
+        a { text-decoration: none; color: inherit; }
+    }
+</style>
+</head>
+<body>
+<div class="cover-page"><h1>SECTION 6: FUNCTIONAL REQUIREMENTS — COMMERCIAL &amp; PROJECT MODULES</h1>
+<h2>6.1 Module: CRM &amp; Business Development (FR-CRM-xxx)</h2></div>
+<p>The CRM and Business Development module tracks the initial lifecycle of projects before they become active contracts, starting from opportunity identification through to tendering and award.</p>
+<h3>6.1.1 Opportunity Management Requirements</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-CRM-001</strong></td>
+<td style="text-align: left;">The system MUST support opportunity registration capturing at minimum: Opportunity Name, Client, Project Type, Location, Estimated Value (KES), Source, Expected Tender Date, Submission Deadline, Estimated Duration, Probability of Win (%), and assigned BD Officer.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CRM-002</strong></td>
+<td style="text-align: left;">The system MUST enforce a pipeline stage progression model: Identified → Evaluating → Tendering → Submitted → Awarded / Lost.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CRM-003</strong></td>
+<td style="text-align: left;">The system MUST provide Win/Loss analysis reports categorized by project type, client, region, and BD officer, including reason codes for losses (e.g., Price, Capability, Relationship, Disqualified).</td>
+<td style="text-align: left;">Medium</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CRM-004</strong></td>
+<td style="text-align: left;">The system MUST maintain a chronological log of client contacts, meetings, site visits, and correspondence against each opportunity.</td>
+<td style="text-align: left;">Medium</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CRM-005</strong></td>
+<td style="text-align: left;">The system MUST support an "Opportunity-to-Tender" conversion process that locks the opportunity record and creates a draft Tender profile, inheriting all relevant metadata.</td>
+<td style="text-align: left;">High</td>
+</tr>
+</tbody>
+</table>
+<h3>6.1.2 Data Schema: Opportunity Profile</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field Name</th>
+<th style="text-align: left;">Data Type</th>
+<th style="text-align: left;">Nullable</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>opportunity_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Primary Key</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>opportunity_name</code></td>
+<td style="text-align: left;">VARCHAR(255)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Name of the prospective project</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>client_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Foreign Key to Client Master</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>project_type</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Enum: Civil, Building, Roads, Water, ME, Other</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>location</code></td>
+<td style="text-align: left;">VARCHAR(255)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">County or physical location</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>estimated_value</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Estimated contract sum in KES</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>source</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Origin (e.g., E-citizen, Newspaper, Referral)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stage</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Enum: Identified, Evaluating, Tendering, Submitted, Awarded, Lost</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tender_date</code></td>
+<td style="text-align: left;">DATE</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Expected date tender documents are released</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>submission_deadline</code></td>
+<td style="text-align: left;">DATETIME</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Absolute cutoff for bid submission</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>est_duration_months</code></td>
+<td style="text-align: left;">INTEGER</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Expected project duration</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>probability_pct</code></td>
+<td style="text-align: left;">DECIMAL(5,2)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Win probability percentage (0-100)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bd_officer_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">FK to Employee Master</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>loss_reason_code</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Enum required if stage = 'Lost'</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6.2 Module: Tender Management (FR-TND-xxx)</h2>
+<p>The Tender Management module oversees the complex process of bid preparation, ensuring all commercial, technical, and compliance requirements are met before submission.</p>
+<h3>6.2.1 Tender Lifecycle Requirements (14-Step Process)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-TND-001</strong></td>
+<td style="text-align: left;"><strong>Tender Initialization</strong>: System MUST allow creation of a tender workspace linked to the CRM Opportunity.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-TND-002</strong></td>
+<td style="text-align: left;"><strong>Document Register</strong>: System MUST provide a secure repository for all received Tender Documents: ITT (Invitation to Tender), Drawings, Specifications, unpriced BOQ, Addenda, and Clarifications.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-TND-003</strong></td>
+<td style="text-align: left;"><strong>Site Visit Tracking</strong>: System MUST record mandatory site visit dates, assign attendees, and store site visit reports with photographic evidence.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-TND-004</strong></td>
+<td style="text-align: left;"><strong>Clarification Management</strong>: System MUST track Requests for Clarification (RFCs) sent to the client/consultant and log responses and resulting Addenda.</td>
+<td style="text-align: left;">Medium</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-TND-005</strong></td>
+<td style="text-align: left;"><strong>BOQ Import</strong>: System MUST support importing the unpriced BOQ from Excel/CSV templates into the Estimation module.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-TND-006</strong></td>
+<td style="text-align: left;"><strong>Subcontractor/Vendor RFQ</strong>: System MUST allow extraction of specific BOQ sections to generate RFQs to specialist subcontractors and suppliers.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-TND-007</strong></td>
+<td style="text-align: left;"><strong>Estimating Integration</strong>: System MUST link to the Estimation module (Section 6.3) for rate build-up and pricing.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-TND-008</strong></td>
+<td style="text-align: left;"><strong>Tender Cost Tracking</strong>: System MUST track internal costs incurred during the bid process (e.g., site visit travel, printing, bid bond fees) against a specific Tender Cost Code.</td>
+<td style="text-align: left;">Medium</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-TND-009</strong></td>
+<td style="text-align: left;"><strong>Bid Bond Management</strong>: System MUST track Bid Bond requests, issuance details (Bank/Insurance Co, Amount, Validity Period), and facilitate bond release tracking post-award.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-TND-010</strong></td>
+<td style="text-align: left;"><strong>Commercial Review</strong>: System MUST enforce a documented commercial review highlighting margin, cash flow forecast, and financial risks.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-TND-011</strong></td>
+<td style="text-align: left;"><strong>Technical Review</strong>: System MUST enforce a documented technical review detailing methodology, preliminary schedule, and resource availability.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-TND-012</strong></td>
+<td style="text-align: left;"><strong>Go/No-Go Decision</strong>: System MUST enforce a mandatory Go/No-Go approval gate by senior management before final bid printing and submission.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-TND-013</strong></td>
+<td style="text-align: left;"><strong>Bid Submission Log</strong>: System MUST record submission details: Courier/Submitter name, date, time, receipt number, and physical/digital portal confirmation.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-TND-014</strong></td>
+<td style="text-align: left;"><strong>Competitor Tracking</strong>: System MUST capture bid opening results (read-out prices of competitors) to update the market intelligence database.</td>
+<td style="text-align: left;">Medium</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6.3 Module: Estimation &amp; BOQ (FR-EST-xxx)</h2>
+<h3>6.3.1 BOQ Structure and Pricing Rules</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-EST-001</strong></td>
+<td style="text-align: left;">The system MUST support BOQ structuring strictly aligned with the Standard Method of Measurement of Building Works for East Africa (SMM 2nd Edition 2008).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-EST-002</strong></td>
+<td style="text-align: left;">The system MUST support hierarchical BOQ sections including at minimum: Preliminaries, Earthworks, Concrete Work, Reinforcement, Masonry, Carpentry &amp; Joinery, Roofing, Finishes, Doors &amp; Windows, Plumbing, Electrical, and External Works.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-EST-003</strong></td>
+<td style="text-align: left;">The system MUST enforce the following fields for every standard BOQ item: Item Number, Description, Unit of Measure, Quantity, Rate, and Amount.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-EST-004</strong></td>
+<td style="text-align: left;">The system MUST compute the <code>Rate</code> using a detailed Rate Build-up (First Principles) incorporating: Labour component + Material component + Equipment/Plant component + Subcontract component + Overheads &amp; Profit (OH&amp;P) markup %.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-EST-005</strong></td>
+<td style="text-align: left;">The system MUST maintain a central Resource Library containing base rates for Labour (by trade), Materials (prices indexed by region/supplier), and Plant (internal hire rates vs external hire rates).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-EST-006</strong></td>
+<td style="text-align: left;">The system MUST provide an Estimate vs. Contract BOQ reconciliation report when an awarded tender transitions into an active project.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-EST-007</strong></td>
+<td style="text-align: left;">The system MUST provide robust error handling for BOQ imports from Excel/CSV, validating unit of measure standards against SMM guidelines and flagging anomalous characters.</td>
+<td style="text-align: left;">High</td>
+</tr>
+</tbody>
+</table>
+<h3>6.3.2 Business Rules for Estimation</h3>
+<ul>
+<li><strong>Unit of Measure Standards</strong>: Must adhere to strict enumerations (e.g., SM, CM, LM, NO, KG, TON, ITEM, PROV SUM, PRIME COST). Free-text units are rejected.</li>
+<li><strong>Rounding Rules</strong>: Final BOQ item amounts must round to the nearest whole KES. Internal rate calculations retain 4 decimal places.</li>
+<li><strong>Escalation Factors</strong>: System must allow a global or section-specific inflation/escalation factor for multi-year projects (e.g., +5% per annum on material rates).</li>
+</ul>
+<h3>6.3.3 Data Schema: BOQ Item</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field Name</th>
+<th style="text-align: left;">Data Type</th>
+<th style="text-align: left;">Nullable</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>boq_item_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Primary Key</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tender_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">FK to Tender</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>section_code</code></td>
+<td style="text-align: left;">VARCHAR(20)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Hierarchical section (e.g., 'E.01')</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>item_number</code></td>
+<td style="text-align: left;">VARCHAR(20)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Item reference (e.g., 'A', 'B', '1.1')</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>description</code></td>
+<td style="text-align: left;">TEXT</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Full specification text</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>uom</code></td>
+<td style="text-align: left;">VARCHAR(10)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Unit of Measure</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>quantity</code></td>
+<td style="text-align: left;">DECIMAL(18,4)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Estimated/Measured quantity</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>labour_rate</code></td>
+<td style="text-align: left;">DECIMAL(18,4)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Default 0.00</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>material_rate</code></td>
+<td style="text-align: left;">DECIMAL(18,4)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Default 0.00</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>plant_rate</code></td>
+<td style="text-align: left;">DECIMAL(18,4)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Default 0.00</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>subcontract_rate</code></td>
+<td style="text-align: left;">DECIMAL(18,4)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Default 0.00</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>oh_profit_pct</code></td>
+<td style="text-align: left;">DECIMAL(5,2)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Markup percentage applied</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>composite_rate</code></td>
+<td style="text-align: left;">DECIMAL(18,4)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Sum of cost rates + OH&amp;P</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>total_amount</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;"><code>quantity</code> * <code>composite_rate</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>is_prov_sum</code></td>
+<td style="text-align: left;">BOOLEAN</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Flag for Provisional Sums</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6.4 Module: Contract Management (FR-CTR-xxx)</h2>
+<h3>6.4.1 Contract Administration Requirements</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-CTR-001</strong></td>
+<td style="text-align: left;">The system MUST automatically generate a Contract Profile upon the "Awarded" status of a Tender, copying the final negotiated BOQ.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CTR-002</strong></td>
+<td style="text-align: left;">The system MUST rigorously track Contract Value evolution: Original Contract Sum → Approved Variations → Current Contract Value → Pending Variations → Forecast Final Contract Value.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CTR-003</strong></td>
+<td style="text-align: left;">The system MUST support standard contract forms (JBC, FIDIC Red/Yellow/Silver, PPRA) and dynamically expose fields relevant to the selected type (e.g., FIDIC Particular Conditions clauses).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CTR-004</strong></td>
+<td style="text-align: left;">The system MUST enforce standard Kenyan retention rules: typically 10% retention per interim certificate, capped at 5% of the total contract sum. It must manage the phased release: 50% at Practical Completion (PC) and 50% after the Defects Liability Period (DLP).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CTR-005</strong></td>
+<td style="text-align: left;">The system MUST track Advance Payments received and enforce the contractual recovery mechanism (e.g., amortized deduction from certificates starting when progress hits 10%, fully recovered by 80%).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CTR-006</strong></td>
+<td style="text-align: left;">The system MUST maintain a register for Performance Bonds (typically 10% of contract sum) and Insurances (CAR, WIBA, Third Party), triggering alerts 30 days before expiry.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CTR-007</strong></td>
+<td style="text-align: left;">The system MUST compute Liquidated Ascertained Damages (LADs) if actual completion exceeds the contractual/extended completion date, based on the per-day/per-week rate stipulated in the contract.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CTR-008</strong></td>
+<td style="text-align: left;">The system MUST track approved Extensions of Time (EOT), updating the revised completion date and consequently recalculating the LAD exposure window.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CTR-009</strong></td>
+<td style="text-align: left;">The system MUST track the Defects Liability Period (DLP) (typically 6 months) starting from the Practical Completion date, and notify the QS to prepare the final retention release.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CTR-010</strong></td>
+<td style="text-align: left;">The system MUST support the preparation of the Final Account, consolidating all final measurements, variations, dayworks, and claims.</td>
+<td style="text-align: left;">High</td>
+</tr>
+</tbody>
+</table>
+<h3>6.4.2 Data Schema: Contract Profile</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field Name</th>
+<th style="text-align: left;">Data Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>contract_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">Primary Key</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tender_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FK to Tender</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>client_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FK to Client</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>contract_number</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">Official contract reference</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>contract_title</code></td>
+<td style="text-align: left;">VARCHAR(255)</td>
+<td style="text-align: left;">Name of works</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>contract_type</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">Enum: JBC, FIDIC_RED, FIDIC_YELLOW, PPRA</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>original_sum</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;">Initial awarded value</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>current_sum</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;">Original + Approved Variations</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>commencement_date</code></td>
+<td style="text-align: left;">DATE</td>
+<td style="text-align: left;">Start date</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>original_completion</code></td>
+<td style="text-align: left;">DATE</td>
+<td style="text-align: left;">Initial end date</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>revised_completion</code></td>
+<td style="text-align: left;">DATE</td>
+<td style="text-align: left;">Adjusted for EOT</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dlp_months</code></td>
+<td style="text-align: left;">INTEGER</td>
+<td style="text-align: left;">Defects Liability Period duration</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>retention_pct</code></td>
+<td style="text-align: left;">DECIMAL(5,2)</td>
+<td style="text-align: left;">Per-cert retention (e.g., 10.00)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>retention_cap_pct</code></td>
+<td style="text-align: left;">DECIMAL(5,2)</td>
+<td style="text-align: left;">Max retention cap (e.g., 5.00)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>advance_pmt_pct</code></td>
+<td style="text-align: left;">DECIMAL(5,2)</td>
+<td style="text-align: left;">Advance payment %</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>advance_recovery_rule</code></td>
+<td style="text-align: left;">VARCHAR(255)</td>
+<td style="text-align: left;">Rules for deduction</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>lad_rate_per_day</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;">Liquidated damages rate</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>performance_bond_ref</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;">Bond reference</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bond_expiry_date</code></td>
+<td style="text-align: left;">DATE</td>
+<td style="text-align: left;">Bond valid until</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>car_insurance_ref</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;">Contractors All Risk ref</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>wiba_ref</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;">WIBA policy ref</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>status</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">Enum: Active, Suspended, In_DLP, Closed</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6.5 Module: Project Management (FR-PRJ-xxx)</h2>
+<h3>6.5.1 Project Setup and Execution</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-PRJ-001</strong></td>
+<td style="text-align: left;">The system MUST provision a Project Workspace immediately upon contract activation, assigning a unique Project Code.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRJ-002</strong></td>
+<td style="text-align: left;">The system MUST mandate budget allocation breaking down the Contract Sum into Cost Codes and Cost Types (Labour, Material, Plant, Subcontract, Overhead).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRJ-004</strong></td>
+<td style="text-align: left;">The system MUST provide scheduling capabilities linking activities, milestones, and dependencies (Finish-to-Start, Start-to-Start). It must track Planned vs. Actual dates and compute % Complete per activity.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRJ-005</strong></td>
+<td style="text-align: left;">The system MUST support resource planning, allowing the PM to forecast labour histograms and major plant requirements over the project timeline.</td>
+<td style="text-align: left;">Medium</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRJ-006</strong></td>
+<td style="text-align: left;">The system MUST allow assignment of a Project Team (PM, QS, Site Agent, Foremen) and enforce Role-Based Access Control (RBAC) scoped to that specific project.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRJ-007</strong></td>
+<td style="text-align: left;">The system MUST include a Project Documents Register categorizing correspondence, drawings, meeting minutes, and QA/QC checklists.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRJ-008</strong></td>
+<td style="text-align: left;">The system MUST maintain a Project Risk Register capturing Risk Event, Probability, Impact (Cost/Time), Mitigation Strategy, and Owner.</td>
+<td style="text-align: left;">Medium</td>
+</tr>
+</tbody>
+</table>
+<h3>6.5.2 Business Rules</h3>
+<ul>
+<li><strong>Budget Integrity</strong>: Budget allocation across cost codes cannot be set below zero. The sum of cost budgets + margin must equal the Current Contract Value.</li>
+<li><strong>Budget Revisions</strong>: Any changes to the baseline budget require a formal authorization workflow (PM → Commercial Manager).</li>
+</ul>
+<h3>6.5.3 Example: Budget Allocation Table</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Cost Code</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Cost Type</th>
+<th style="text-align: left;">Budget Qty</th>
+<th style="text-align: left;">UOM</th>
+<th style="text-align: left;">Unit Cost (KES)</th>
+<th style="text-align: left;">Total Budget (KES)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">03-100</td>
+<td style="text-align: left;">Mass Concrete</td>
+<td style="text-align: left;">Material</td>
+<td style="text-align: left;">500.00</td>
+<td style="text-align: left;">CM</td>
+<td style="text-align: left;">12,000.00</td>
+<td style="text-align: left;">6,000,000.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">03-100</td>
+<td style="text-align: left;">Mass Concrete</td>
+<td style="text-align: left;">Labour</td>
+<td style="text-align: left;">500.00</td>
+<td style="text-align: left;">CM</td>
+<td style="text-align: left;">2,500.00</td>
+<td style="text-align: left;">1,250,000.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">04-200</td>
+<td style="text-align: left;">Blockwork</td>
+<td style="text-align: left;">Material</td>
+<td style="text-align: left;">1200.00</td>
+<td style="text-align: left;">SM</td>
+<td style="text-align: left;">1,100.00</td>
+<td style="text-align: left;">1,320,000.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">04-200</td>
+<td style="text-align: left;">Blockwork</td>
+<td style="text-align: left;">Subcontract</td>
+<td style="text-align: left;">1200.00</td>
+<td style="text-align: left;">SM</td>
+<td style="text-align: left;">450.00</td>
+<td style="text-align: left;">540,000.00</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6.6 Module: Variations &amp; Claims (FR-VAR-xxx, FR-CLM-xxx)</h2>
+<h3>6.6.1 Variations Management (FR-VAR-xxx)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-VAR-001</strong></td>
+<td style="text-align: left;">The system MUST allow site teams to log "Potential Variations" (Early Warnings) as soon as scope changes or verbal instructions are identified.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-VAR-002</strong></td>
+<td style="text-align: left;">The system MUST enforce the variation lifecycle states: Potential → Pending Submission → Submitted → Under Review → Approved → Rejected → Executed.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-VAR-003</strong></td>
+<td style="text-align: left;">The system MUST strictly partition variation values: Only 'Approved' variations affect the Current Contract Value and allowable billing. 'Submitted' variations only affect the Forecast Final Value.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-VAR-004</strong></td>
+<td style="text-align: left;">The system MUST facilitate a variation cost estimate workflow, pulling current material, labour, and plant rates from the estimation library to price the changed scope.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-VAR-005</strong></td>
+<td style="text-align: left;">The system MUST generate a consolidated Variation Document Pack containing the formal Site Instruction, revised drawings, detailed cost estimate, and client approval signature block.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-VAR-006</strong></td>
+<td style="text-align: left;">Upon Variation approval, the system MUST automatically inject the new variation items into the active Project BOQ and update the baseline budget accordingly.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-VAR-007</strong></td>
+<td style="text-align: left;">The system MUST link approved variations to the QS Progress Measurement module to allow billing in the subsequent Interim Payment Certificate.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-VAR-008</strong></td>
+<td style="text-align: left;">The system MUST generate a dynamic Variation Register Report detailing reference numbers, description, submitted value, approved value, and status.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-VAR-009</strong></td>
+<td style="text-align: left;">The system MUST accurately process Negative Variations (Omissions), reducing the contract value and adjusting related overhead recovery expectations.</td>
+<td style="text-align: left;">High</td>
+</tr>
+</tbody>
+</table>
+<h3>6.6.2 Claims Management (FR-CLM-xxx)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-CLM-001</strong></td>
+<td style="text-align: left;">The system MUST track Extension of Time (EOT) claims, capturing delay events, critical path impact (via schedule integration), and requested days.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CLM-002</strong></td>
+<td style="text-align: left;">The system MUST process Disruption and Prolongation claims, tracking unrecovered overheads and idle resource costs due to client-caused delays.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CLM-003</strong></td>
+<td style="text-align: left;">The system MUST handle Acceleration claims where the contractor incurs premium costs (overtime, extra plant) to recover lost time per client instruction.</td>
+<td style="text-align: left;">Medium</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CLM-004</strong></td>
+<td style="text-align: left;">The system MUST log claims for Unforeseen Site Conditions (e.g., unexpected rock during excavation), tying them to geological reports and daily site diaries.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CLM-005</strong></td>
+<td style="text-align: left;">The system MUST mandate digital Claims Evidence Management, enforcing the attachment of time-stamped photos, relevant RFIs, signed daily reports, and official correspondence.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CLM-006</strong></td>
+<td style="text-align: left;">The system MUST maintain a Claims Status Register tracking preparation, submission, negotiation, and settlement values.</td>
+<td style="text-align: left;">High</td>
+</tr>
+</tbody>
+</table>
+<h3>6.6.3 Data Schema: Variations</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field Name</th>
+<th style="text-align: left;">Data Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>variation_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">Primary Key</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>project_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FK to Project</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>variation_no</code></td>
+<td style="text-align: left;">VARCHAR(20)</td>
+<td style="text-align: left;">Sequential reference (e.g., VO-001)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>title</code></td>
+<td style="text-align: left;">VARCHAR(255)</td>
+<td style="text-align: left;">Brief description of change</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>instruction_ref</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;">Architect/Engineer instruction number</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>date_identified</code></td>
+<td style="text-align: left;">DATE</td>
+<td style="text-align: left;">Date change was noticed</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>date_submitted</code></td>
+<td style="text-align: left;">DATE</td>
+<td style="text-align: left;">Date costed proposal sent to client</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>date_approved</code></td>
+<td style="text-align: left;">DATE</td>
+<td style="text-align: left;">Date formally approved</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>submitted_value</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;">Value proposed by contractor</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>approved_value</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;">Final negotiated value</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>eot_days_claimed</code></td>
+<td style="text-align: left;">INTEGER</td>
+<td style="text-align: left;">Delay days requested</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>eot_days_approved</code></td>
+<td style="text-align: left;">INTEGER</td>
+<td style="text-align: left;">Delay days granted</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>status</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">Potential, Submitted, Approved, Rejected</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6.7 Module: Progress Measurement &amp; QS (FR-QS-xxx)</h2>
+<h3>6.7.1 Measurement and Valuation Rules</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-QS-001</strong></td>
+<td style="text-align: left;">The system MUST facilitate Joint Measurement workflows, allowing printout of measurement sheets for physical sign-off by the Consultant QS.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-QS-002</strong></td>
+<td style="text-align: left;">The system MUST enable progress entry at the BOQ item level, displaying: Contract Qty, Previous Cumulative Qty, Current Period Qty, New Cumulative Qty, Remaining Balance, and % Complete.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-QS-003</strong></td>
+<td style="text-align: left;">The system MUST support valuation of Materials on Site (MOS), allowing the QS to enter quantities of unfixed materials (e.g., steel, cement) and apply a percentage valuation (typically 80% of invoice value).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-QS-004</strong></td>
+<td style="text-align: left;">The system MUST compute the Gross Valuation automatically: Gross Valuation = Cumulative Value of Work Executed + Value of Materials on Site + Value of Executed Approved Variations.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-QS-005</strong></td>
+<td style="text-align: left;">The system MUST execute the standard Interim Payment Certificate (IPC) computation logic (detailed below).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-QS-006</strong></td>
+<td style="text-align: left;">The system MUST generate IPC documents formatted to comply with standard JBC or FIDIC templates, including cover sheets and detailed backing sheets.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-QS-007</strong></td>
+<td style="text-align: left;">The system MUST support the Final Measurement and Final Account process, locking further interim certificates and reconciling all retention, claims, and final adjusted quantities.</td>
+<td style="text-align: left;">High</td>
+</tr>
+</tbody>
+</table>
+<h3>6.7.2 IPC Computation Algorithm &amp; Example (FR-QS-005 &amp; FR-QS-008)</h3>
+<p><strong>Standard IPC Algorithm:</strong></p>
+<ol>
+<li>Determine <strong>Gross Valuation</strong> (Work Done + MOS)</li>
+<li>Less: <strong>Retention</strong> (Calculated as X% of Work Done, checked against maximum cap)</li>
+<li>Less: <strong>Advance Recovery</strong> (Amortized based on contract rules)</li>
+<li>Less: <strong>Previous Certified Amount</strong> (Cumulative Net from IPC #N-1)</li>
+<li>Equals: <strong>Net Amount for this Certificate (before Tax)</strong></li>
+<li>Add: <strong>VAT</strong> (16% standard rate in Kenya)</li>
+<li>Less: <strong>WHT</strong> (Withholding Tax at 3% if applicable for specific entity types)</li>
+<li>Equals: <strong>Net Certified Amount Payable</strong></li>
+</ol>
+<p><strong>Worked Example (KES):</strong></p>
+<ul>
+<li>Contract Sum: 50,000,000</li>
+<li>Retention Terms: 10%, capped at 5% of Contract Sum (Max Retention = 2,500,000)</li>
+<li>Current Gross Valuation (Cumulative): 5,000,000</li>
+<li>Previous Certified Gross: 0 (This is IPC No. 1)</li>
+</ul>
+<p><em>Calculation:</em></p>
+<ul>
+<li>Gross Valuation: 5,000,000</li>
+<li>Less Retention (10% of 5M): (500,000)</li>
+<li>Net Valuation: 4,500,000</li>
+<li>Less Previous Net: (0)</li>
+<li>Net Amount for this Period: 4,500,000</li>
+<li>Add VAT (16% of 4.5M): 720,000</li>
+<li><strong>Gross Invoice Amount to Client</strong>: <strong>5,220,000 KES</strong><br />
+<em>(Note: WHT of 3% on the 4.5M = 135,000 KES may be withheld by the client upon payment).</em></li>
+</ul>
+<hr />
+<h2>6.8 Module: Client Billing &amp; Revenue (FR-BIL-xxx)</h2>
+<h3>6.8.1 Billing and AR Lifecycle</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-BIL-001</strong></td>
+<td style="text-align: left;">The system MUST generate a formal Tax Invoice automatically upon the locking/approval of a certified IPC.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-BIL-002</strong></td>
+<td style="text-align: left;">The system MUST integrate with the KRA eTIMS API to transmit the invoice payload and receive a valid QR code and Control Number before PDF generation.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-BIL-003</strong></td>
+<td style="text-align: left;">Invoices MUST delineate specific line items: Value of Work Certified, VAT amount, and explicitly state any statutory WHT deduction references.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-BIL-004</strong></td>
+<td style="text-align: left;">The system MUST support the generation of eTIMS-compliant Credit Notes linked to specific invoices in the event of certification reversal or arithmetic errors.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-BIL-005</strong></td>
+<td style="text-align: left;">The system MUST support Milestone Billing for EPC/Turnkey contracts where progress is not BOQ-based but tied to deliverables (e.g., 20% on Foundation, 30% on Roof).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-BIL-006</strong></td>
+<td style="text-align: left;">The system MUST handle Advance Billing, issuing an invoice for the advance payment and tracking its unearned liability status until amortized.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-BIL-007</strong></td>
+<td style="text-align: left;">The system MUST generate an Accounts Receivable (AR) Aging report categorized by client: Current, 30 Days, 60 Days, 90 Days, and &gt;90 Days.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-BIL-008</strong></td>
+<td style="text-align: left;">The system MUST maintain a dedicated Retention Receivable Ledger, separating unbilled retention balances from current trade AR.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-BIL-009</strong></td>
+<td style="text-align: left;">The system MUST accommodate WHVAT (Withholding VAT) adjustments. When designated clients (e.g., Govt entities) withhold 2% of the VAT, the system must properly account for the 14% received in cash and 2% as a tax credit asset.</td>
+<td style="text-align: left;">High</td>
+</tr>
+</tbody>
+</table>
+<h3>6.8.2 Revenue Recognition Rules</h3>
+<p>In accordance with IFRS 15, revenue is recognized over time using the <strong>Percentage of Completion (PoC)</strong> method. Progress is measured either by input method (costs incurred to date / estimated total costs) or output method (certified value of work done). The system must decouple <em>Billing</em> (Invoicing) from <em>Revenue Recognition</em> (P&amp;L impact), handling under/over-billing accruals automatically (Detailed in Section 9.2).</p>
+<hr />
+<h2>6.9 Module: Subcontractor Management (FR-SUB-xxx)</h2>
+<h3>6.9.1 Subcontract Lifecycle</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-SUB-001</strong></td>
+<td style="text-align: left;">The system MUST enforce Subcontractor Prequalification, validating NCA category, Tax Compliance Certificate (TCC), Insurance cover, and reference checks.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-SUB-002</strong></td>
+<td style="text-align: left;">The system MUST validate the subcontractor's NCA category against the proposed subcontract value (e.g., NCA 8 cannot be awarded a 100M KES structural steel package).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-SUB-003</strong></td>
+<td style="text-align: left;">The system MUST manage Subcontract Creation, defining the exact scope, specific BOQ items, negotiated rates, retention percentage, and advance payment terms.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-SUB-004</strong></td>
+<td style="text-align: left;">The system MUST register Subcontractor Commitments in the project ledger immediately upon contract signature, reserving budget.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-SUB-005</strong></td>
+<td style="text-align: left;">The system MUST facilitate a Subcontractor Valuation workflow, allowing the Subcontractor to submit applications and the Main Contractor QS to assess and certify the actual work done.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-SUB-006</strong></td>
+<td style="text-align: left;">The system MUST compute Subcontractor Payment Certificates executing the formula defined in the business rules below.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-SUB-007</strong></td>
+<td style="text-align: left;">The system MUST maintain a Subcontractor Retention Ledger (a liability), strictly segregated from Client Retention (an asset).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-SUB-008</strong></td>
+<td style="text-align: left;">The system MUST generate standard Withholding Tax (WHT) certificates (or data for iTax upload) for subcontractor deductions.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-SUB-009</strong></td>
+<td style="text-align: left;">The system MUST apply a 20% Non-Resident WHT rate if the subcontractor is classified as a foreign entity under Kenyan tax law, overriding the standard 3%.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-SUB-010</strong></td>
+<td style="text-align: left;">The system MUST enforce a Compliance Lock: If a subcontractor's TCC or Insurance expires, the system must block the generation of payment certificates until updated documents are uploaded.</td>
+<td style="text-align: left;">High</td>
+</tr>
+</tbody>
+</table>
+<h3>6.9.2 Payment Certificate Computation &amp; Example (FR-SUB-006)</h3>
+<p><strong>Computation Formula:</strong></p>
+<ol>
+<li>Gross Work Done to Date</li>
+<li>Less: Retention (e.g., 10%, capped at 5% of subcontract sum)</li>
+<li>Less: Advance Recovery</li>
+<li>Less: Contra Charges (e.g., Materials/Fuel supplied by main contractor, cleanup costs)</li>
+<li>Equals: Net Gross Payable</li>
+<li>Less: WHT (3% of Net Gross Payable for residents)</li>
+<li>Less: Previous Certified Amounts</li>
+<li>Equals: Net Amount Payable this period</li>
+</ol>
+<p><strong>Worked Example (KES):</strong></p>
+<ul>
+<li>Subcontract Sum: 10,000,000</li>
+<li>Work Done to Date: 2,000,000</li>
+<li>Retention: 10%</li>
+<li>Main Contractor supplied cement worth: 100,000</li>
+<li>Previous Certified: 0</li>
+</ul>
+<p><em>Calculation:</em></p>
+<ul>
+<li>Gross Work Done: 2,000,000</li>
+<li>Less Retention (10%): (200,000)</li>
+<li>Less Contra Charge (Cement): (100,000)</li>
+<li>Subtotal: 1,700,000</li>
+<li>Less WHT (3% of 1.7M): (51,000)</li>
+<li><strong>Net Payable to Subcontractor</strong>: <strong>1,649,000 KES</strong></li>
+</ul>
+<h3>6.9.3 Data Schema: Subcontracts &amp; Certificates</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field Name</th>
+<th style="text-align: left;">Data Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>subcontract_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">Primary Key</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>project_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FK to Project</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>vendor_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FK to Supplier/Vendor Master</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sc_number</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">Official reference</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sc_value</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;">Total subcontract sum</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>retention_pct</code></td>
+<td style="text-align: left;">DECIMAL(5,2)</td>
+<td style="text-align: left;">Retention rate</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>wht_rate</code></td>
+<td style="text-align: left;">DECIMAL(5,2)</td>
+<td style="text-align: left;">3.00 (Resident) or 20.00 (Non-Res)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tcc_expiry_date</code></td>
+<td style="text-align: left;">DATE</td>
+<td style="text-align: left;">Tax Compliance Expiry</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nca_category</code></td>
+<td style="text-align: left;">VARCHAR(10)</td>
+<td style="text-align: left;">E.g., 'NCA4'</td>
+</tr>
+</tbody>
+</table>
+<p><em>Note: Application and Certificate tables will parallel the IPC structure, linking to Subcontract ID.</em></p>
+<hr />
+<h2>6.10 Module: Document &amp; RFI Management (FR-DOC-xxx)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-DOC-001</strong></td>
+<td style="text-align: left;">The system MUST provide a central Document Register with strict version control, ensuring older revisions are archived but retained for audit.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-DOC-002</strong></td>
+<td style="text-align: left;">The system MUST enforce Drawing Supersession rules: For any given Drawing Number, only one version can be flagged as "CURRENT/FOR CONSTRUCTION", alerting users if they open an outdated revision.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-DOC-003</strong></td>
+<td style="text-align: left;">The system MUST manage the full Request for Information (RFI) lifecycle: Creation by site team, routing to Consultant/Engineer, response tracking, and closure.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-DOC-004</strong></td>
+<td style="text-align: left;">The system MUST allow an RFI to be directly converted or linked to a Potential Variation if the consultant's response alters the original scope.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-DOC-005</strong></td>
+<td style="text-align: left;">The system MUST digitize Site Instructions (SI) received from the Architect/Engineer, logging date of receipt and assigning an internal action owner.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-DOC-006</strong></td>
+<td style="text-align: left;">The system MUST manage Submittals (shop drawings, material samples, method statements), tracking submission dates, review cycles, and approval status (Approved, Approved with Comments, Rejected).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-DOC-007</strong></td>
+<td style="text-align: left;">The system MUST enforce Document Access Control; e.g., commercial pricing documents must be invisible to standard site foremen.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-DOC-008</strong></td>
+<td style="text-align: left;">The system MUST ensure data retention for a minimum of 7 years post-project closure to comply with the Kenyan Companies Act and KRA audit requirements.</td>
+<td style="text-align: left;">High</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1>SECTION 7: FUNCTIONAL REQUIREMENTS — SUPPLY CHAIN MODULES</h1>
+<h2>7.1 Module: Procurement (FR-PRC-xxx)</h2>
+<p>The procurement module controls the spend lifecycle, ensuring budget compliance, competitive sourcing, and prevention of fraudulent payouts.</p>
+<h3>7.1.1 Procurement Lifecycle Requirements</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-001</strong></td>
+<td style="text-align: left;"><strong>Supplier Master</strong>: System MUST maintain a unified vendor database capturing KRA PIN, VAT Number, NCA Registration (if applicable), and track TCC expiry dates.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-002</strong></td>
+<td style="text-align: left;"><strong>Purchase Requisition (PR)</strong>: System MUST allow site/office users to raise PRs specifying requested items, quantities, required dates, and target project.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-003</strong></td>
+<td style="text-align: left;"><strong>PR Budget Check</strong>: System MUST automatically validate PRs against the Project Budget (Cost Code). PRs exceeding the remaining budget MUST be hard-stopped or routed for exception approval.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-004</strong></td>
+<td style="text-align: left;"><strong>RFQ Generation</strong>: Procurement team MUST be able to bundle approved PR items into a Request for Quotation (RFQ) sent to multiple vendors.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-005</strong></td>
+<td style="text-align: left;"><strong>Quotation Comparison Matrix</strong>: System MUST generate a side-by-side bid tabulation evaluating unit prices, payment terms, and delivery lead times to justify vendor selection.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-006</strong></td>
+<td style="text-align: left;"><strong>Purchase Order (PO) Creation</strong>: System MUST convert awarded RFQs/PRs into formal POs, generating a PDF with company terms and conditions.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-007</strong></td>
+<td style="text-align: left;"><strong>Commitment Registration</strong>: Upon PO approval, the system MUST immediately record a financial commitment, deducting the PO value from available project budget.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-008</strong></td>
+<td style="text-align: left;"><strong>PO Approval Tiers (Automated Routing)</strong>: System MUST enforce dynamic approval hierarchies: &lt; KES 100K: PM; KES 100K-500K: Procurement Manager; KES 500K-2M: Finance Manager; &gt; KES 2M: MD.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-009</strong></td>
+<td style="text-align: left;"><strong>GRN Creation</strong>: System MUST allow storekeepers to record Good Receipt Notes (GRN) against specific POs upon physical delivery.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-010</strong></td>
+<td style="text-align: left;"><strong>Tolerance Controls</strong>: System MUST enforce quantity receipt tolerances (e.g., maximum 5% over-delivery allowed without PO amendment).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-011</strong></td>
+<td style="text-align: left;"><strong>Partial Deliveries</strong>: System MUST track partial receipts, keeping the PO open and calculating the remaining backorder balance.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-012</strong></td>
+<td style="text-align: left;"><strong>Damaged Goods Quarantine</strong>: System MUST allow storekeepers to flag items as damaged/rejected upon receipt, moving them to a logical 'Quarantine' location pending supplier return.</td>
+<td style="text-align: left;">Medium</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-013</strong></td>
+<td style="text-align: left;"><strong>Supplier Invoice Entry</strong>: System MUST allow AP clerks to input supplier invoices, capturing Invoice Number, Date, eTIMS Control Number, and Amount.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-014</strong></td>
+<td style="text-align: left;"><strong>Three-Way Matching</strong>: System MUST enforce a strict three-way match: PO Qty/Price = GRN Qty = Invoice Qty/Price. Variances halt payment processing.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-015</strong></td>
+<td style="text-align: left;"><strong>Payment Scheduling</strong>: System MUST use vendor payment terms (e.g., Net 30, 60) to auto-schedule the approved invoice in the AP aging run.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-016</strong></td>
+<td style="text-align: left;"><strong>Duplicate Invoice Control</strong>: System MUST strictly reject entry of the same supplier invoice number for the same vendor.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-017</strong></td>
+<td style="text-align: left;"><strong>Bank Change Approvals</strong>: System MUST trigger a dual-authorization workflow if a vendor's bank account details are modified (Fraud Control).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-018</strong></td>
+<td style="text-align: left;"><strong>Unapproved Vendor Lock</strong>: System MUST prevent PO creation or invoice processing for vendors not marked as 'Active &amp; Approved' in the Supplier Master.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-019</strong></td>
+<td style="text-align: left;"><strong>eProcurement Portal (Optional)</strong>: System SHOULD provide a portal for vendors to submit quotes and view POs/Payment status directly.</td>
+<td style="text-align: left;">Low</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PRC-020</strong></td>
+<td style="text-align: left;"><strong>Procurement Lead Time Tracking</strong>: System MUST track SLA metrics (PR to PO time, PO to Delivery time) for supplier performance evaluation.</td>
+<td style="text-align: left;">Medium</td>
+</tr>
+</tbody>
+</table>
+<h3>7.1.2 Data Schema: Procurement Documents</h3>
+<p><strong>Purchase Order (Header &amp; Lines)</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field Name</th>
+<th style="text-align: left;">Data Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>po_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">Primary Key</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>po_number</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">Official PO reference</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>vendor_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FK to Supplier Master</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>project_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FK to Project</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>total_value</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;">Total PO sum</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>status</code></td>
+<td style="text-align: left;">VARCHAR(30)</td>
+<td style="text-align: left;">Draft, Pending_App, Approved, Closed</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>po_line_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">Line PK</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>item_code</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">Material identifier</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>qty_ordered</code></td>
+<td style="text-align: left;">DECIMAL(12,2)</td>
+<td style="text-align: left;">Ordered amount</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>unit_price</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;">Agreed rate</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cost_code</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">Budget allocation code</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Good Receipt Note (GRN)</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field Name</th>
+<th style="text-align: left;">Data Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>grn_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">Primary Key</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>po_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FK to PO</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>delivery_note_ref</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;">Supplier delivery paperwork ref</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>receipt_date</code></td>
+<td style="text-align: left;">DATE</td>
+<td style="text-align: left;">Physical arrival date</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>received_by</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FK to Employee (Storekeeper)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>item_code</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">Material identifier</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>qty_received</code></td>
+<td style="text-align: left;">DECIMAL(12,2)</td>
+<td style="text-align: left;">Accepted amount</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>qty_rejected</code></td>
+<td style="text-align: left;">DECIMAL(12,2)</td>
+<td style="text-align: left;">Damaged/wrong spec amount</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7.2 Module: Inventory &amp; Materials (FR-INV-xxx)</h2>
+<h3>7.2.1 Material Handling and Costing</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-INV-001</strong></td>
+<td style="text-align: left;">The system MUST support multi-location inventory mapping: Main Yard/Central Store, dedicated Project Stores, temporary Site Stores, and In-Transit locations.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-INV-002</strong></td>
+<td style="text-align: left;">The system MUST process Material Issues to projects. Upon issue, the system must automatically execute an accounting journal: Dr Project WIP/Cost, Cr Inventory.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-INV-003</strong></td>
+<td style="text-align: left;">The system MUST track Material Transfers between sites (e.g., moving surplus steel from Project A to Project B), properly reallocating costs between the respective project ledgers.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-INV-004</strong></td>
+<td style="text-align: left;">The system MUST support periodic Stock Counts (cycle counts) and record variance adjustments with required management approval for write-offs.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-INV-005</strong></td>
+<td style="text-align: left;">The system MUST calculate inventory valuation using the <strong>Moving Average Price (MAP)</strong> method. Formula: MAP = (Total Value of Existing Stock + Total Value of New Receipt) / (Total Qty of Existing Stock + New Qty Received).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-INV-006</strong></td>
+<td style="text-align: left;">The system MUST generate a Consumption Variance report comparing Theoretical BOQ Quantity (based on % complete of works) against Actual Materials Issued to site, highlighting wastage.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-INV-007</strong></td>
+<td style="text-align: left;">The system MUST support Minimum Stock Level thresholds per item/location and trigger automated Reorder Alerts to procurement when breached.</td>
+<td style="text-align: left;">Medium</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-INV-008</strong></td>
+<td style="text-align: left;">The system MUST support Batch Tracking for critical structural materials (e.g., cement batches, structural steel mill certificates) to ensure QA/QC traceability in case of structural failure.</td>
+<td style="text-align: left;">High</td>
+</tr>
+</tbody>
+</table>
+<h3>7.2.2 Data Schema: Inventory Balances &amp; Movements</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field Name</th>
+<th style="text-align: left;">Data Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>stock_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">Primary Key</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>location_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FK to Site/Store location</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>item_code</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">Material identifier</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>qty_on_hand</code></td>
+<td style="text-align: left;">DECIMAL(12,2)</td>
+<td style="text-align: left;">Physical available balance</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>qty_committed</code></td>
+<td style="text-align: left;">DECIMAL(12,2)</td>
+<td style="text-align: left;">Reserved for specific works</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>map_value</code></td>
+<td style="text-align: left;">DECIMAL(18,4)</td>
+<td style="text-align: left;">Current Moving Average Price</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>batch_number</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;">Traceability lot (if applicable)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1>SECTION 8: FUNCTIONAL REQUIREMENTS — WORKFORCE MODULES</h1>
+<h2>8.1 Module: Labour &amp; Payroll (FR-LAB-xxx, FR-PAY-xxx)</h2>
+<p>The construction industry relies heavily on a mix of permanent staff and casual daily-wage labour. The payroll module must handle complex statutory deductions under Kenyan law precisely.</p>
+<h3>8.1.1 Labour Management (FR-LAB)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-LAB-001</strong></td>
+<td style="text-align: left;"><strong>Employee Master</strong>: System MUST maintain records containing: <code>employee_id</code>, <code>national_id</code>, <code>kra_pin</code>, <code>nssf_no</code>, <code>shif_no</code>, <code>employment_type</code> (Permanent/Casual/Contract), <code>basic_salary</code>, <code>daily_rate</code>, and <code>bank_details</code>/M-Pesa number.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-LAB-002</strong></td>
+<td style="text-align: left;"><strong>Attendance Integration</strong>: System MUST support bulk attendance entry and integrate with biometric or mobile time-tracking devices deployed at project sites.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-LAB-003</strong></td>
+<td style="text-align: left;"><strong>Timesheet Allocation</strong>: System MUST allocate labour hours across different Project Cost Codes (e.g., John Doe worked 4 hrs on Formwork, 4 hrs on Concrete pouring) for accurate job costing.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-LAB-004</strong></td>
+<td style="text-align: left;"><strong>Overtime Rules</strong>: System MUST automatically compute OT premiums based on standard Kenyan practice: 1.5x normal rate for weekdays/Saturdays, 2.0x normal rate for Sundays and gazetted Public Holidays.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-LAB-005</strong></td>
+<td style="text-align: left;"><strong>Labour Cost Posting</strong>: System MUST post the gross labour cost (inclusive of employer statutory contributions) directly to the respective project cost ledger.</td>
+<td style="text-align: left;">High</td>
+</tr>
+</tbody>
+</table>
+<h3>8.1.2 Payroll Statutory Computation Algorithms (FR-PAY)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-PAY-001</strong></td>
+<td style="text-align: left;">The system MUST compute <strong>Gross Pay</strong> = Basic Salary + Allowances (House, Commute, Site) + Overtime + Bonuses.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PAY-002</strong></td>
+<td style="text-align: left;"><strong>NSSF Computation</strong>: System MUST execute the Tier I and Tier II NSSF deduction logic as per the NSSF Act 2013 (updated limits).<br><br><em>Example (Gross KES 50,000):</em><br>- Tier I = 6% of lower limit (KES 8,000) = KES 480<br>- Tier II = 6% of (Gross up to KES 36,000 - Tier I limit 8,000) = 6% of KES 28,000 = KES 1,680.<br>- Total Employee NSSF = KES 2,160. Employer matches KES 2,160.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PAY-003</strong></td>
+<td style="text-align: left;"><strong>SHIF Computation</strong>: System MUST compute the Social Health Insurance Fund (SHIF) deduction at 2.75% of Gross Pay (No cap).<br><br><em>Example (Gross KES 50,000):</em><br>- SHIF = 2.75% × 50,000 = KES 1,375.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PAY-004</strong></td>
+<td style="text-align: left;"><strong>Affordable Housing Levy (AHL)</strong>: System MUST compute AHL at 1.5% of Gross Pay.<br><br><em>Example (Gross KES 50,000):</em><br>- Employee AHL = KES 750. Employer AHL = KES 750.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PAY-005</strong></td>
+<td style="text-align: left;"><strong>PAYE Computation</strong>: System MUST compute Pay As You Earn (PAYE) using the graduated KRA tax bands on Taxable Pay (Gross - Allowable Deductions like NSSF).<br><br><em>Worked Example (Gross KES 50,000):</em><br>1. Less Allowable NSSF: (2,160)<br>2. Taxable Pay: 47,840<br>3. Tax Bands:<br>&nbsp;&nbsp;&nbsp;- First KES 24,000 @ 10% = 2,400<br>&nbsp;&nbsp;&nbsp;- Next KES 8,333 @ 25% = 2,083.25<br>&nbsp;&nbsp;&nbsp;- Remaining KES 15,507 (47,840 - 32,333) @ 30% = 4,652.10<br>4. Gross Tax = 9,135.35<br>5. Less Personal Relief (Standard KES 2,400): (2,400)<br>6. <strong>Net PAYE</strong> = <strong>KES 6,735.35</strong><br><br><em>Net Pay Calculation:</em><br>50,000 (Gross) - 2,160 (NSSF) - 1,375 (SHIF) - 750 (AHL) - 6,735.35 (PAYE) = <strong>KES 38,979.65</strong></td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PAY-006</strong></td>
+<td style="text-align: left;"><strong>Payslip Generation</strong>: System MUST generate compliant PDF payslips detailing all earnings, specific statutory deductions, loan recoveries, and net pay.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PAY-007</strong></td>
+<td style="text-align: left;"><strong>KRA iTax P10 Return</strong>: System MUST generate the monthly PAYE return in the exact CSV format required for upload to the KRA iTax portal.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PAY-008</strong></td>
+<td style="text-align: left;"><strong>NSSF Return</strong>: System MUST generate the monthly NSSF return file in the required CSV structure.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PAY-009</strong></td>
+<td style="text-align: left;"><strong>SHIF Return</strong>: System MUST generate the monthly SHIF return file.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PAY-010</strong></td>
+<td style="text-align: left;"><strong>Payroll Journal</strong>: System MUST generate the consolidated month-end payroll journal debiting Expense/WIP and crediting Net Pay Clearing and Liability Accounts (PAYE/NSSF/SHIF payable).</td>
+<td style="text-align: left;">High</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Edge Cases Handled:</strong> </p>
+<ul>
+<li>Mid-month joiners/leavers (prorated basic salary).</li>
+<li>Off-cycle payrolls (e.g., immediate payout for discharged casuals).</li>
+<li>Payroll advances and standardized loan recovery (deducted post-tax).</li>
+</ul>
+<hr />
+<h2>8.2 Module: Equipment &amp; Plant (FR-EQP-xxx)</h2>
+<p>Managing heavy machinery (excavators, cranes, dump trucks) is critical for civil works.</p>
+<h3>8.2.1 Plant Operations and Maintenance</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-EQP-001</strong></td>
+<td style="text-align: left;">The system MUST maintain a comprehensive Asset Register for all company-owned plant, capturing Make, Model, Chassis No, Engine No, Year, Purchase Value, and Asset ID.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-EQP-002</strong></td>
+<td style="text-align: left;">The system MUST track Equipment Allocation, transferring assets between the main yard and specific project sites.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-EQP-003</strong></td>
+<td style="text-align: left;">The system MUST capture daily Utilization Logs indicating: Available Hours, Working Hours, Idle Hours (due to weather/no work), and Breakdown Hours. Utilization % = Working / Available.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-EQP-004</strong></td>
+<td style="text-align: left;">The system MUST calculate internal charge-out rates (Cost-per-hour) to bill projects. Formula: (Annual Depreciation + Estimated Annual Maintenance + Estimated Annual Fuel) / Expected Annual Working Hours = Rate/Hr.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-EQP-005</strong></td>
+<td style="text-align: left;">The system MUST manage Fuel Issues. Daily fuel dispensing from site bowsers must be logged against specific equipment.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-EQP-006</strong></td>
+<td style="text-align: left;">The system MUST compute actual fuel consumption rates (Liters per hour) and trigger a Variance Alert if consumption exceeds the manufacturer's standard by &gt;15% (indicating potential fuel theft or engine inefficiency).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-EQP-007</strong></td>
+<td style="text-align: left;">The system MUST track Maintenance Schedules based on calendar dates (e.g., Annual Inspection) and hour meter readings (e.g., 250hr service, 1000hr service).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-EQP-008</strong></td>
+<td style="text-align: left;">The system MUST handle Equipment Rental, tracking hired-in plant, recording timesheets for hired equipment, and verifying supplier hire invoices.</td>
+<td style="text-align: left;">High</td>
+</tr>
+</tbody>
+</table>
+<h3>8.2.2 Data Schema: Equipment Assets</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field Name</th>
+<th style="text-align: left;">Data Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>asset_id</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">Primary Key</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>asset_code</code></td>
+<td style="text-align: left;">VARCHAR(20)</td>
+<td style="text-align: left;">Internal tag (e.g., EXC-001)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>category</code></td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">Earthmoving, Lifting, Transport, Light</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>make_model</code></td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;">E.g., Caterpillar 320 GC</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>purchase_date</code></td>
+<td style="text-align: left;">DATE</td>
+<td style="text-align: left;">Acquisition date</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>current_location</code></td>
+<td style="text-align: left;">UUID</td>
+<td style="text-align: left;">FK to Project/Yard</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>current_hm</code></td>
+<td style="text-align: left;">INTEGER</td>
+<td style="text-align: left;">Current Hour Meter reading</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hourly_rate</code></td>
+<td style="text-align: left;">DECIMAL(18,2)</td>
+<td style="text-align: left;">Internal charge rate KES</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>std_fuel_lph</code></td>
+<td style="text-align: left;">DECIMAL(10,2)</td>
+<td style="text-align: left;">Standard Liters Per Hour</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>status</code></td>
+<td style="text-align: left;">VARCHAR(30)</td>
+<td style="text-align: left;">Active, In_Repair, Disposed</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1>SECTION 9: FUNCTIONAL REQUIREMENTS — FINANCIAL ACCOUNTING MODULES</h1>
+<h2>9.1 Module: General Ledger (FR-GL-xxx)</h2>
+<h3>9.1.1 General Ledger Capabilities</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-GL-001</strong></td>
+<td style="text-align: left;">The system MUST enforce a structured Chart of Accounts (COA) hierarchical grouping: Assets (1xxx), Liabilities (2xxx), Equity (3xxx), Revenue (4xxx), Direct Costs (5xxx), Overheads (6xxx).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-GL-002</strong></td>
+<td style="text-align: left;">The system MUST support a standard Construction Chart of Accounts (detailed below).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-GL-003</strong></td>
+<td style="text-align: left;">The system MUST support manual Journal Entries with a maker-checker approval workflow before posting to the general ledger.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-GL-004</strong></td>
+<td style="text-align: left;">The system MUST provide strict Period Controls, allowing financial periods (months) to be locked to prevent retroactive postings that alter finalized management accounts.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-GL-005</strong></td>
+<td style="text-align: left;">The system MUST generate real-time Trial Balances, Balance Sheets, and Income Statements.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-GL-006</strong></td>
+<td style="text-align: left;">The system MUST rely primarily on Auto-Posting Rules, where transactions in operational modules (AP, AR, Payroll, Inventory) automatically generate the correct double-entry GL postings.</td>
+<td style="text-align: left;">High</td>
+</tr>
+</tbody>
+</table>
+<h3>9.1.2 Standard Construction Chart of Accounts (Minimum 50 Accounts)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Account Code</th>
+<th style="text-align: left;">Account Name</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Normal Balance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1000</strong></td>
+<td style="text-align: left;"><strong>ASSETS</strong></td>
+<td style="text-align: left;"><strong>Header</strong></td>
+<td style="text-align: left;"><strong>Debit</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">1100</td>
+<td style="text-align: left;">Cash in Bank - Main Acct</td>
+<td style="text-align: left;">Asset (Current)</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">1110</td>
+<td style="text-align: left;">Cash in Bank - Project Accts</td>
+<td style="text-align: left;">Asset (Current)</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">1120</td>
+<td style="text-align: left;">Petty Cash</td>
+<td style="text-align: left;">Asset (Current)</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">1200</td>
+<td style="text-align: left;">Accounts Receivable - Trade</td>
+<td style="text-align: left;">Asset (Current)</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">1210</td>
+<td style="text-align: left;">Retention Receivable</td>
+<td style="text-align: left;">Asset (Current)</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">1220</td>
+<td style="text-align: left;">Unbilled Revenue (WIP Asset)</td>
+<td style="text-align: left;">Asset (Current)</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">1230</td>
+<td style="text-align: left;">Staff Advances</td>
+<td style="text-align: left;">Asset (Current)</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">1300</td>
+<td style="text-align: left;">Inventory - Main Store</td>
+<td style="text-align: left;">Asset (Current)</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">1310</td>
+<td style="text-align: left;">Inventory - Project Sites</td>
+<td style="text-align: left;">Asset (Current)</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">1320</td>
+<td style="text-align: left;">Materials in Transit</td>
+<td style="text-align: left;">Asset (Current)</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">1400</td>
+<td style="text-align: left;">WIP (Capitalized Project Costs)</td>
+<td style="text-align: left;">Asset (Current)</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">1500</td>
+<td style="text-align: left;">Plant &amp; Equipment</td>
+<td style="text-align: left;">Asset (Fixed)</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">1510</td>
+<td style="text-align: left;">Motor Vehicles</td>
+<td style="text-align: left;">Asset (Fixed)</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">1520</td>
+<td style="text-align: left;">Office Furniture &amp; Computers</td>
+<td style="text-align: left;">Asset (Fixed)</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">1590</td>
+<td style="text-align: left;">Accumulated Depreciation - Plant</td>
+<td style="text-align: left;">Asset (Contra)</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;">1591</td>
+<td style="text-align: left;">Accumulated Depreciation - Vehicles</td>
+<td style="text-align: left;">Asset (Contra)</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2000</strong></td>
+<td style="text-align: left;"><strong>LIABILITIES</strong></td>
+<td style="text-align: left;"><strong>Header</strong></td>
+<td style="text-align: left;"><strong>Credit</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">2100</td>
+<td style="text-align: left;">Accounts Payable - Trade</td>
+<td style="text-align: left;">Liability (Current)</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;">2110</td>
+<td style="text-align: left;">Subcontractor Payable</td>
+<td style="text-align: left;">Liability (Current)</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;">2120</td>
+<td style="text-align: left;">Subcontractor Retention Payable</td>
+<td style="text-align: left;">Liability (Current)</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;">2200</td>
+<td style="text-align: left;">Advance from Client (Overbilling)</td>
+<td style="text-align: left;">Liability (Current)</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;">2300</td>
+<td style="text-align: left;">VAT Payable</td>
+<td style="text-align: left;">Liability (Current)</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;">2310</td>
+<td style="text-align: left;">PAYE Payable</td>
+<td style="text-align: left;">Liability (Current)</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;">2320</td>
+<td style="text-align: left;">NSSF Payable</td>
+<td style="text-align: left;">Liability (Current)</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;">2330</td>
+<td style="text-align: left;">SHIF Payable</td>
+<td style="text-align: left;">Liability (Current)</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;">2340</td>
+<td style="text-align: left;">AHL Payable</td>
+<td style="text-align: left;">Liability (Current)</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;">2350</td>
+<td style="text-align: left;">Withholding Tax (WHT) Payable</td>
+<td style="text-align: left;">Liability (Current)</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;">2400</td>
+<td style="text-align: left;">Bank Overdrafts</td>
+<td style="text-align: left;">Liability (Current)</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;">2500</td>
+<td style="text-align: left;">Long-Term Bank Loans</td>
+<td style="text-align: left;">Liability (Non-Curr)</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3000</strong></td>
+<td style="text-align: left;"><strong>EQUITY</strong></td>
+<td style="text-align: left;"><strong>Header</strong></td>
+<td style="text-align: left;"><strong>Credit</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">3100</td>
+<td style="text-align: left;">Share Capital</td>
+<td style="text-align: left;">Equity</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;">3200</td>
+<td style="text-align: left;">Retained Earnings</td>
+<td style="text-align: left;">Equity</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;">3300</td>
+<td style="text-align: left;">Current Year Profit/Loss</td>
+<td style="text-align: left;">Equity</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4000</strong></td>
+<td style="text-align: left;"><strong>REVENUE</strong></td>
+<td style="text-align: left;"><strong>Header</strong></td>
+<td style="text-align: left;"><strong>Credit</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">4100</td>
+<td style="text-align: left;">Contract Revenue - Certified</td>
+<td style="text-align: left;">Revenue</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;">4110</td>
+<td style="text-align: left;">Contract Revenue - Variations</td>
+<td style="text-align: left;">Revenue</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;">4200</td>
+<td style="text-align: left;">Plant Hire Revenue (External)</td>
+<td style="text-align: left;">Revenue</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;">4300</td>
+<td style="text-align: left;">Scrap Material Sales</td>
+<td style="text-align: left;">Revenue</td>
+<td style="text-align: left;">Credit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5000</strong></td>
+<td style="text-align: left;"><strong>DIRECT COSTS (COGS)</strong></td>
+<td style="text-align: left;"><strong>Header</strong></td>
+<td style="text-align: left;"><strong>Debit</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">5100</td>
+<td style="text-align: left;">Direct Materials Issued</td>
+<td style="text-align: left;">Cost of Sales</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">5200</td>
+<td style="text-align: left;">Direct Labour - Permanent</td>
+<td style="text-align: left;">Cost of Sales</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">5210</td>
+<td style="text-align: left;">Direct Labour - Casual</td>
+<td style="text-align: left;">Cost of Sales</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">5300</td>
+<td style="text-align: left;">Subcontractor Costs</td>
+<td style="text-align: left;">Cost of Sales</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">5400</td>
+<td style="text-align: left;">Plant &amp; Equipment Operating Cost</td>
+<td style="text-align: left;">Cost of Sales</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">5410</td>
+<td style="text-align: left;">Fuel &amp; Lubricants</td>
+<td style="text-align: left;">Cost of Sales</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">5500</td>
+<td style="text-align: left;">Transport &amp; Logistics</td>
+<td style="text-align: left;">Cost of Sales</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6000</strong></td>
+<td style="text-align: left;"><strong>OVERHEADS</strong></td>
+<td style="text-align: left;"><strong>Header</strong></td>
+<td style="text-align: left;"><strong>Debit</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">6100</td>
+<td style="text-align: left;">Office Rent</td>
+<td style="text-align: left;">Expense</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">6200</td>
+<td style="text-align: left;">HQ Salaries &amp; Wages</td>
+<td style="text-align: left;">Expense</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">6300</td>
+<td style="text-align: left;">Utilities (Water, Electricity, Internet)</td>
+<td style="text-align: left;">Expense</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">6400</td>
+<td style="text-align: left;">Insurance Premiums</td>
+<td style="text-align: left;">Expense</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">6500</td>
+<td style="text-align: left;">Legal &amp; Professional Fees</td>
+<td style="text-align: left;">Expense</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">6600</td>
+<td style="text-align: left;">Marketing &amp; Tender Costs</td>
+<td style="text-align: left;">Expense</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">6700</td>
+<td style="text-align: left;">Depreciation Expense</td>
+<td style="text-align: left;">Expense</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+<tr>
+<td style="text-align: left;">6800</td>
+<td style="text-align: left;">Bank Charges &amp; Interest</td>
+<td style="text-align: left;">Expense</td>
+<td style="text-align: left;">Debit</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>9.2 Module: WIP &amp; Project Accounting (FR-WIP-xxx)</h2>
+<p>Accurate revenue recognition is the most critical accounting function for construction firms, ensuring profits are not overstated prematurely.</p>
+<h3>9.2.1 WIP and IFRS 15 Revenue Recognition</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-WIP-001</strong></td>
+<td style="text-align: left;">The system MUST support automated WIP calculation and Revenue Recognition using the Percentage of Completion (PoC) method to comply with IFRS 15.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-WIP-002</strong></td>
+<td style="text-align: left;">The system MUST compute <strong>% Complete</strong> utilizing the Cost-to-Cost input method: % Complete = Actual Costs Incurred to Date / Estimated Total Costs at Completion.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-WIP-003</strong></td>
+<td style="text-align: left;">The system MUST calculate <strong>Revenue to Recognize</strong> for the period: (Cumulative % Complete × Total Forecast Contract Revenue) - Previously Recognized Revenue.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-WIP-004</strong></td>
+<td style="text-align: left;">The system MUST automatically handle <strong>Over-billing</strong>: If Cumulative Billed Amount &gt; Cumulative Revenue Earned, the difference is booked as a Liability ("Advance from Client" / Billings in Excess of Costs).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-WIP-005</strong></td>
+<td style="text-align: left;">The system MUST automatically handle <strong>Under-billing</strong>: If Cumulative Billed Amount &lt; Cumulative Revenue Earned, the difference is booked as an Asset ("Unbilled Revenue" / Costs in Excess of Billings).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-WIP-006</strong></td>
+<td style="text-align: left;">The system MUST generate a comprehensive Month-End WIP Schedule detailing for all active projects: Contract Value, Estimated Final Cost, Costs to Date, % Complete, Earned Revenue, Billed to Date, and Under/Over Billings.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-WIP-007</strong></td>
+<td style="text-align: left;">The system MUST calculate standard Earned Value Management (EVM) metrics: PV (Planned Value), EV (Earned Value), AC (Actual Cost), CPI (Cost Performance Index = EV/AC), SPI (Schedule Performance Index = EV/PV), and EAC (Estimate at Completion = BAC/CPI).</td>
+<td style="text-align: left;">Medium</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-WIP-008</strong></td>
+<td style="text-align: left;">The system MUST require Project Managers to periodically update the Cost-to-Complete (CTC). CTC = Forecast Final Cost - Actual Cost to Date. If Forecast Final Cost &gt; Contract Value, the system MUST mandate immediate recognition of the entire projected loss.</td>
+<td style="text-align: left;">High</td>
+</tr>
+</tbody>
+</table>
+<h3>9.2.2 Worked Example: WIP Calculation (KES Millions)</h3>
+<ul>
+<li><strong>Contract Value</strong>: 100M</li>
+<li><strong>Estimated Final Cost</strong>: 75M (Expected Profit = 25M)</li>
+<li><strong>Actual Costs to Date</strong>: 40M</li>
+<li><strong>Amount Billed to Client (Invoiced)</strong>: 45M</li>
+</ul>
+<p><em>Calculations (FR-WIP-009):</em></p>
+<ol>
+<li><strong>% Complete</strong>: 40M (Actual Costs) / 75M (Estimated Final Cost) = <strong>53.33%</strong></li>
+<li><strong>Revenue to Recognize (Earned)</strong>: 53.33% × 100M (Contract Value) = <strong>53.33M</strong></li>
+<li><strong>Billing Comparison</strong>: Billed (45M) vs. Earned (53.33M)</li>
+<li><strong>Result</strong>: Under-billed by <strong>8.33M</strong>.</li>
+<li><strong>Accounting Entry</strong>: Dr Unbilled Revenue (Asset) 8.33M, Cr Contract Revenue 8.33M.</li>
+</ol>
+<hr />
+<h2>9.3 Module: Accounts Receivable (FR-AR-xxx)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-AR-001</strong></td>
+<td style="text-align: left;">The system MUST strictly categorize AR into distinct buckets: Billed (Invoiced), Certified (but not yet invoiced), Uncertified (WIP), Retention, and Disputed.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-AR-002</strong></td>
+<td style="text-align: left;">The system MUST generate an Aged AR Report by client/project tracking invoices in buckets: Current, 31-60 days, 61-90 days, &gt;90 days overdue.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-AR-003</strong></td>
+<td style="text-align: left;">The system MUST support Collection Matching, allowing finance staff to apply single bank receipts against multiple invoices or specific line items.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-AR-004</strong></td>
+<td style="text-align: left;">The system MUST manage partial payments and track outstanding balances per invoice accurately.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-AR-005</strong></td>
+<td style="text-align: left;">The system MUST generate a Retention Receivable Schedule predicting cash inflows based on expected Practical Completion and DLP expiry dates across all projects.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-AR-006</strong></td>
+<td style="text-align: left;">The system MUST automate reminder statements generation and email dispatch to clients for overdue invoices.</td>
+<td style="text-align: left;">Medium</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-AR-007</strong></td>
+<td style="text-align: left;">The system MUST support bad debt provisioning based on aging rules defined by the finance department.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-AR-008</strong></td>
+<td style="text-align: left;">The system MUST track WHT certificates owed by clients who deduct the 3% tax at source, flagging missing certificates.</td>
+<td style="text-align: left;">High</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>9.4 Module: Accounts Payable (FR-AP-xxx)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-AP-001</strong></td>
+<td style="text-align: left;">The system MUST enforce the Three-Way Match (PO = GRN = Invoice) before an invoice can enter the 'Approved for Payment' queue.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-AP-002</strong></td>
+<td style="text-align: left;">The system MUST execute a Payment Approval Workflow, requiring dual authorization for bank disbursements.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-AP-003</strong></td>
+<td style="text-align: left;">The system MUST automatically compute and deduct applicable WHT (3% or 5% depending on service type) from vendor invoices during payment processing.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-AP-004</strong></td>
+<td style="text-align: left;">The system MUST maintain a Subcontractor Retention Payable ledger, holding funds until the subcontractor's specific DLP expires.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-AP-005</strong></td>
+<td style="text-align: left;">The system MUST generate an Aged AP Report to prioritize supplier payments and manage cash outflows.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-AP-006</strong></td>
+<td style="text-align: left;">The system MUST facilitate Payment Run Generation, compiling selected invoices into a batch for disbursement.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-AP-007</strong></td>
+<td style="text-align: left;">The system MUST output payment batch files compatible with major Kenyan banks (EFT/RTGS formatting).</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-AP-008</strong></td>
+<td style="text-align: left;">The system MUST support M-Pesa B2C integration for immediate bulk payouts to casual labour or petty cash reimbursements.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-AP-009</strong></td>
+<td style="text-align: left;">The system MUST manage supplier advances, tracking prepayments against future invoices.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-AP-010</strong></td>
+<td style="text-align: left;">The system MUST prevent double payment of invoices by hard-locking the AP record once a payment is initiated.</td>
+<td style="text-align: left;">High</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>9.5 Module: Banking &amp; Cash Management (FR-BNK-xxx)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Requirement Description</th>
+<th style="text-align: left;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-BNK-001</strong></td>
+<td style="text-align: left;">The system MUST manage multiple bank accounts (KES, USD, EUR) tracking daily balances and capturing exchange rate variances for foreign currency accounts.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-BNK-002</strong></td>
+<td style="text-align: left;">The system MUST facilitate a Bank Reconciliation workflow, allowing import of MT940 or CSV bank statements to match against system GL entries.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-BNK-003</strong></td>
+<td style="text-align: left;">The system MUST provide an automated reconciliation matching engine based on amount, date, and reference string.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-BNK-004</strong></td>
+<td style="text-align: left;">The system MUST generate a Cash Flow Forecast by projecting known AP (outflows), AR (inflows), and recurring overheads over a 12-week rolling horizon.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-BNK-005</strong></td>
+<td style="text-align: left;">The system MUST track Project-Specific Bank Accounts (Escrow or Joint accounts) ensuring funds are strictly ring-fenced per contract requirements.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-BNK-006</strong></td>
+<td style="text-align: left;">The system MUST track Petty Cash imprest systems across all sites, enforcing receipt-based replenishment workflows.</td>
+<td style="text-align: left;">High</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-BNK-007</strong></td>
+<td style="text-align: left;">The system MUST capture bank guarantee and letter of credit (LC) limits, utilization, and fees.</td>
+<td style="text-align: left;">Medium</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-BNK-008</strong></td>
+<td style="text-align: left;">The system MUST seamlessly integrate with M-Pesa Paybill/Till APIs for real-time reconciliation of client deposits or miscellaneous site sales (e.g., scrap).</td>
+<td style="text-align: left;">High</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
